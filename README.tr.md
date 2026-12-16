@@ -3,6 +3,11 @@
 > İngilizce README: [README.md](README.md). Bu belge uzun hâli —
 > her kararın arkasındaki ölçümlerle.
 
+**[Doppel Lab](lab/README.tr.md)** ile bir MCP istemcisi Linux penceresini
+metin olarak okuyabilir, numaralı öğelerle etkileşime geçebilir ve doğrulanmış
+bir akışı yeni bir değerle tekrarlayabilir. [Çevrimdışı demoyu dene](lab/README.tr.md#mcp-sunucusu)
+veya [masaüstü ajanının yeni ifadelerine bak](varliklar/onizleme/ajan.gif).
+
 Kendi yan masasında oturan bir bilgisayar kontrol ajanı. Ekranı Claude Opus
 5'in `computer_toolset_20260801` araç setiyle görüyor; Windows'ta fareyi ve
 klavyeyi ham Win32 `SendInput` ile, Linux'ta oturumun türüne göre XTEST ya da

@@ -16,6 +16,11 @@ cursor**, so it can work while you keep using yours.
 *Türkçe: [README.tr.md](README.tr.md) — the long-form document, with the
 measurements behind every decision.*
 
+**[Doppel Lab](lab/README.md)** lets an MCP client read a Linux window as text,
+act on numbered controls and replay a verified workflow with a new value.
+[Try the offline demo](lab/README.md#mcp-server) or
+[see the desktop agent’s new expressions](varliklar/onizleme/ajan.gif).
+
 ---
 
 ## The problem this solves
