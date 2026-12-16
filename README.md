@@ -1,27 +1,91 @@
-# Doppel
+<p align="center">
+  <img src="lab/assets/brand/logo-animated.svg" width="64" height="64" alt="Doppel">
+</p>
 
-A computer-control agent that gets **its own desktop and its own
-cursor**, so it can work while you keep using yours.
+<h1 align="center">Doppel</h1>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white)](#requirements)
-[![Linux](https://img.shields.io/badge/Linux-X11%20%C2%B7%20Wayland%20%C2%B7%20headless-FCC624?logo=linux&logoColor=black)](#linux)
-[![PySide6](https://img.shields.io/badge/UI-PySide6-41CD52?logo=qt&logoColor=white)](https://doc.qt.io/qtforpython-6/)
-[![Claude Opus 5](https://img.shields.io/badge/Model-Claude%20Opus%205-D97757)](https://docs.anthropic.com/)
-[![Tests](https://img.shields.io/badge/tests-871%20passing-brightgreen)](tests/test_computer.py)
+<p align="center">
+  <b>Give your AI its own desktop and cursor.</b><br>
+  Keep using your computer while Doppel works. Connect an MCP client to control a Linux window through text.
+</p>
 
-![Doppel running a job: the instruction, every step with its real result, the sheet the agent produced, and the floating command bar](varliklar/onizleme/hero.png)
+<p align="center">
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="#try-the-demo">Try the demo</a> ·
+  <a href="#desktop-app">Desktop</a> ·
+  <a href="lab/README.md#mcp-server">MCP setup</a> ·
+  <a href="LICENSE">License</a>
+</p>
 
-*Türkçe: [README.tr.md](README.tr.md) — the long-form document, with the
-measurements behind every decision.*
+<p align="center">
+  <img src="lab/assets/animations/hero.svg" width="100%" alt="Illustration of a desktop agent sorting documents by project and date">
+</p>
 
-**[Doppel Lab](lab/README.md)** lets an MCP client read a Linux window as text,
-act on numbered controls and replay a verified workflow with a new value.
-[Try the offline demo](lab/README.md#mcp-server) or
-[see the desktop agent’s new expressions](varliklar/onizleme/ajan.gif).
+*The animation illustrates a possible workflow. The demo below runs on an offline form.*
 
----
+## Try the demo
+
+[Doppel Lab](lab/README.md) lets you test computer control without an API key. The demo starts an MCP client and server, saves **Orvii** in a Chromium form, resets the form and replays the steps with **Berkay**.
+
+Install [Bun](https://bun.sh), then run these commands.
+
+```sh
+git clone https://github.com/Orvii/doppel.git
+cd doppel/lab
+bun install --frozen-lockfile
+bunx playwright-core install chromium
+bun run demo:mcp
+```
+
+Look for `cache: "stored"` followed by `cache: "hit"` and `Saved Berkay`. The test supplies the actions. To connect your own MCP client, run `bun run mcp:config` in `lab/` and follow the [setup guide](lab/README.md#mcp-server).
+
+## Computer use without screenshots
+
+A Linux app can expose its buttons, text fields and lists through AT-SPI. Doppel Lab gives each available control a number. A text-only model can then ask to type a name, select a color and press Save.
+
+<p align="center">
+  <img src="lab/assets/animations/text-only.svg" width="100%" alt="Form controls mapped to numbered accessibility targets and JSON actions">
+</p>
+
+[Connect a Linux window](lab/README.md#connect-one-linux-window) to try it. The server asks before sharing its text and before each action. Use a test window without sensitive data.
+
+## Action cache
+
+Doppel Lab checks the starting window, task template and expected result before replaying a workflow. A match lets it fill in a new value **without calling its planner again**. Your MCP client may still use its own model. The timings in this animation are illustrative.
+
+<p align="center">
+  <img src="lab/assets/animations/action-cache.svg" width="100%" alt="The first run plans the task and a cached replay uses a new name">
+</p>
+
+<details>
+<summary><b>What gets stored and when replay stops</b></summary>
+
+The cache stores operation types, target IDs and state digests. If a step produces an unexpected state, replay stops. Earlier actions remain in effect. [Cache controls](lab/README.md#action-cache)
+
+<p align="center">
+  <img src="lab/assets/animations/workflow-replay.svg" width="100%" alt="Workflow recording and replay">
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/safety.svg" width="100%" alt="A changed Save button stops replay">
+</p>
+
+</details>
+
+## Desktop app
+
+The Python and PySide6 app gives the agent a separate workspace on Windows 11 and supported Linux setups. Watch it work while keeping your own cursor free. The floating agent changes expression when it reads, types or needs attention.
+
+[Install](#install) · [Run](#run) · [Linux support](#linux) · [Safety](#safety)
+
+<p align="center">
+  <img src="varliklar/onizleme/ajan.gif" width="100%" alt="Eight expressions rendered by the desktop app">
+</p>
+
+<details>
+<summary><b>Desktop screenshots and technical reference</b></summary>
+
+![Desktop app with a task log and a spreadsheet](varliklar/onizleme/hero.png)
 
 ## The problem this solves
 
@@ -343,7 +407,7 @@ Windows:
 
 ```
 .venv/Scripts/pythonw.exe doppel.py                        # the app
-.venv/Scripts/python.exe -m pytest tests -q                 # 871 tests
+.venv/Scripts/python.exe -m pytest tests -q                 # test suite
 .venv/Scripts/python.exe scripts/check_phase1.py            # capture only
 .venv/Scripts/python.exe scripts/check_phase1.py --input    # really types
 .venv/Scripts/python.exe scripts/ikinci_imlec_dogrula.py    # second cursor
@@ -579,3 +643,45 @@ missing, what is broken" is fair game.
 MIT. See [LICENSE](LICENSE). The current mascot uses a new drawing.
 Older screenshots and earlier revisions may show the previous mascot,
 whose licence is unclear.
+
+</details>
+
+## Inside Doppel Lab
+
+<p align="center">
+  <img src="lab/assets/animations/agent-harness.svg" width="100%" alt="Planning, approval, execution and verification in the OpenCode SDK agent">
+</p>
+
+<details>
+<summary><b>Input modes and installation</b></summary>
+
+Run the commands shown below from `lab/`. The native Linux driver requires Rust. [Full instructions](lab/README.md#installation)
+
+<p align="center">
+  <img src="lab/assets/animations/perception.svg" width="100%" alt="Text, OCR and vision options">
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/installation.svg" width="100%" alt="Lab installation commands">
+</p>
+
+</details>
+
+<details>
+<summary><b>Example prompts and future concepts</b></summary>
+
+Scenes marked **Concept** show proposed features. Lab currently controls one window at a time.
+
+<p align="center">
+  <img src="lab/assets/animations/prompt-demo.svg" width="100%" alt="Sample instructions">
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/parallel-desktops.svg" width="100%" alt="Concept for independent workspaces">
+</p>
+
+</details>
+
+<p align="center">
+  <img src="lab/assets/animations/footer.svg" width="100%" alt="Doppel by Orvii">
+</p>

@@ -1,12 +1,91 @@
-# Doppel
+<p align="center">
+  <img src="lab/assets/brand/logo-animated.svg" width="64" height="64" alt="Doppel">
+</p>
 
-> İngilizce README: [README.md](README.md). Bu belge uzun hâli —
-> her kararın arkasındaki ölçümlerle.
+<h1 align="center">Doppel</h1>
 
-**[Doppel Lab](lab/README.tr.md)** ile bir MCP istemcisi Linux penceresini
-metin olarak okuyabilir, numaralı öğelerle etkileşime geçebilir ve doğrulanmış
-bir akışı yeni bir değerle tekrarlayabilir. [Çevrimdışı demoyu dene](lab/README.tr.md#mcp-sunucusu)
-veya [masaüstü ajanının yeni ifadelerine bak](varliklar/onizleme/ajan.gif).
+<p align="center">
+  <b>Yapay zekânın kendi masaüstü ve imleci olsun.</b><br>
+  Doppel çalışırken bilgisayarını kullanmaya devam et. Bir MCP istemcisi bağlayarak Linux penceresini metin üzerinden yönet.
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="#demoyu-dene">Demoyu dene</a> ·
+  <a href="#masaüstü-uygulaması">Masaüstü</a> ·
+  <a href="lab/README.tr.md#mcp-sunucusu">MCP kurulumu</a> ·
+  <a href="LICENSE">Lisans</a>
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/hero.svg" width="100%" alt="Belgeleri projeye ve tarihe göre ayıran masaüstü ajanının temsili gösterimi">
+</p>
+
+*Animasyon olası bir iş akışını gösteriyor. Aşağıdaki demo çevrimdışı bir formda çalışır.*
+
+## Demoyu dene
+
+[Doppel Lab](lab/README.tr.md) ile API anahtarı olmadan bilgisayar kontrolünü deneyebilirsin. Demo bir MCP istemcisi ve sunucusu başlatır. Chromium formuna **Orvii** yazıp kaydeder, formu sıfırlar ve aynı adımları **Berkay** ile tekrarlar.
+
+[Bun](https://bun.sh) kurduktan sonra şu komutları çalıştır.
+
+```sh
+git clone https://github.com/Orvii/doppel.git
+cd doppel/lab
+bun install --frozen-lockfile
+bunx playwright-core install chromium
+bun run demo:mcp
+```
+
+Çıktıda önce `cache: "stored"`, sonra `cache: "hit"` ve `Saved Berkay` göreceksin. Adımları test betiği gönderir. Kendi MCP istemcini bağlamak için `lab/` içinde `bun run mcp:config` çalıştırıp [kurulum rehberini](lab/README.tr.md#mcp-sunucusu) izle.
+
+## Ekran görüntüsü olmadan bilgisayar kontrolü
+
+Linux uygulaması düğmelerini, metin alanlarını ve listelerini AT-SPI üzerinden sunabiliyorsa Doppel Lab bu öğelere numara verir. Yalnızca metin okuyabilen bir model bu numaralarla ad yazabilir, renk seçebilir ve Kaydet düğmesine basabilir.
+
+<p align="center">
+  <img src="lab/assets/animations/text-only.svg" width="100%" alt="Formdaki öğeler, erişilebilirlik ağacındaki numaraları ve JSON işlemleri">
+</p>
+
+Denemek için [tek bir Linux penceresi bağla](lab/README.tr.md#tek-bir-linux-penceresi-bağlama). Sunucu, pencere metnini paylaşmadan önce ve her işlem için onay ister. Hassas bilgi içermeyen bir test penceresi kullan.
+
+## İşlem önbelleği
+
+Doppel Lab başlangıçtaki pencereyi, görev şablonunu ve beklenen sonucu kontrol eder. Eşleşme varsa **planlayıcıyı yeniden çağırmadan** aynı işlemleri yeni bir değerle uygular. Bağladığın MCP istemcisi kendi modelini kullanabilir. Animasyondaki süreler temsilidir.
+
+<p align="center">
+  <img src="lab/assets/animations/action-cache.svg" width="100%" alt="İlk çalıştırmada planlanan görevin yeni bir adla önbellekten tekrarı">
+</p>
+
+<details>
+<summary><b>Neler kaydedilir, tekrar ne zaman durur?</b></summary>
+
+Önbellekte işlem türleri, hedef numaraları ve durum özetleri tutulur. Bir adım beklenmeyen sonuç verirse tekrar durur. Daha önce uygulanan adımlar geri alınmaz. [Önbellek yönetimi](lab/README.tr.md#işlem-önbelleği)
+
+<p align="center">
+  <img src="lab/assets/animations/workflow-replay.svg" width="100%" alt="Akış kaydı ve tekrar">
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/safety.svg" width="100%" alt="Kaydet düğmesi değişince tekrar durur">
+</p>
+
+</details>
+
+## Masaüstü uygulaması
+
+Python ve PySide6 ile geliştirilen uygulama Windows 11 ve desteklenen Linux ortamlarında ajana ayrı bir çalışma alanı verir. Kendi imlecini kullanırken ajanı izleyebilirsin. Ajan okurken, yazarken ve senden yardım beklerken yüz ifadesi değişir.
+
+[Kurulum](#kurulum) · [Çalıştırma](#çalıştırma-ve-doğrulama) · [Linux desteği](#linux) · [Güvenlik](#güvenlik)
+
+<p align="center">
+  <img src="varliklar/onizleme/ajan.gif" width="100%" alt="Masaüstü uygulamasında ajanın sekiz yüz ifadesi">
+</p>
+
+<details>
+<summary><b>Masaüstü ekran görüntüleri ve teknik belgeler</b></summary>
+
+![Görev günlüğü ve hesap tablosuyla masaüstü uygulaması](varliklar/onizleme/hero.png)
 
 Kendi yan masasında oturan bir bilgisayar kontrol ajanı. Ekranı Claude Opus
 5'in `computer_toolset_20260801` araç setiyle görüyor; Windows'ta fareyi ve
@@ -319,7 +398,7 @@ Windows:
 
 ```
 .venv/Scripts/pythonw.exe doppel.py                          # uygulama
-.venv/Scripts/python.exe -m pytest tests -q                # saf mantık, 836 test
+.venv/Scripts/python.exe -m pytest tests -q                # test takımı
 .venv/Scripts/python.exe scripts/check_phase1.py           # yakalama, ekrana dokunmaz
 .venv/Scripts/python.exe scripts/check_phase1.py --input   # Notepad'e Türkçe yazar
 .venv/Scripts/python.exe scripts/masa_dogrula.py           # ajanın masası
@@ -1107,3 +1186,45 @@ tests/test_computer.py  saf mantık: koordinat, tuş, kapı, dosya, effort
 `.env` içine giren hiçbir şey repoya girmez. `config.py` `os.environ`'a
 dokunan tek modül — bir anahtarın nereden geldiği tek yerden görülebilsin
 diye.
+
+</details>
+
+## Doppel Lab nasıl çalışıyor?
+
+<p align="center">
+  <img src="lab/assets/animations/agent-harness.svg" width="100%" alt="OpenCode SDK ajanında planlama, onay, uygulama ve doğrulama">
+</p>
+
+<details>
+<summary><b>Algılama seçenekleri ve kurulum</b></summary>
+
+Komutları `lab/` klasöründe çalıştır. Yerel Linux sürücüsü için Rust gerekir. [Ayrıntılı rehber](lab/README.tr.md)
+
+<p align="center">
+  <img src="lab/assets/animations/perception.svg" width="100%" alt="Metin, OCR ve görsel seçenekleri">
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/installation.svg" width="100%" alt="Lab kurulum komutları">
+</p>
+
+</details>
+
+<details>
+<summary><b>Örnek istemler ve gelecek fikirleri</b></summary>
+
+**Concept** etiketi planlanan özellikleri gösterir. Lab şu anda tek seferde bir pencereyi kontrol eder.
+
+<p align="center">
+  <img src="lab/assets/animations/prompt-demo.svg" width="100%" alt="Örnek talimatlar">
+</p>
+
+<p align="center">
+  <img src="lab/assets/animations/parallel-desktops.svg" width="100%" alt="Bağımsız çalışma alanları fikri">
+</p>
+
+</details>
+
+<p align="center">
+  <img src="lab/assets/animations/footer.svg" width="100%" alt="Orvii tarafından geliştirilen Doppel">
+</p>
