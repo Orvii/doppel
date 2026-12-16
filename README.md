@@ -5,6 +5,98 @@
 <h1 align="center">Doppel</h1>
 
 <p align="center">
+  <b>Tauri 2 · Rust · MCP</b><br>
+  Control one Linux window through text. Replay a verified workflow with a different value.
+</p>
+<p align="center">
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="#run-doppel">Run Doppel</a> ·
+  <a href="#connect-an-mcp-client">MCP</a> ·
+  <a href="https://github.com/Orvii/doppel/tree/master">Previous desktop app</a>
+</p>
+
+<img src="lab/assets/animations/text-only.svg" width="100%" alt="A preferences form mapped to numbered accessibility targets">
+
+## Run Doppel
+
+This branch builds a **Rust backend** in [src-tauri](src-tauri/). The Tauri webview displays [local HTML, CSS and JavaScript](ui/). The same executable provides the desktop app, the MCP server and the offline demo. It runs without Python, Bun, Node or a local HTTP server.
+
+Use Rust stable with Cargo and the Linux development packages for GTK 3 and WebKitGTK 4.1. The desktop UI needs a graphical session. Real window control requires AT-SPI and a session bus. Tested on Fedora 45.
+
+```sh
+git clone -b tauri-rust https://github.com/Orvii/doppel.git
+cd doppel/src-tauri
+cargo build --locked
+./target/debug/doppel --demo
+./target/debug/doppel
+```
+
+The CLI demo uses a temporary cache and a Rust form. It records typing **Orvii**, selecting **Green** and clicking **Save**. The next run uses **Berkay**. Both runs use scripted actions. The desktop's **Run demo** saves the record locally so you can try other names.
+
+## Connect an MCP client
+
+```sh
+./target/debug/doppel --mcp-config
+./target/debug/doppel --windows
+./target/debug/doppel --mcp-config --atspi "$PID" "$WINDOW_ID"
+```
+
+The first command prints a demo configuration. For a real target, select one process and window from the second command, then use those IDs in the third. The **MCP** tab also generates configuration for the selected window. The client starts the same binary with `--mcp`, communicating over stdio.
+
+| Tool | Purpose |
+| --- | --- |
+| `doppel_observe` | Get numbered window text and a single-use snapshot. |
+| `doppel_act` | Execute up to four actions on distinct controls. |
+| `doppel_preview` | Inspect a matching record without consuming the snapshot. |
+| `doppel_record` | Apply the supplied steps and save them after checking the expected status. |
+| `doppel_replay` | Replay a matching workflow. A miss leaves the window untouched. |
+| `doppel_reset_demo` | Reset the built-in form. Available only in demo mode. |
+
+Try asking your client to observe the demo, then call `doppel_record` with the latest snapshot.
+
+```json
+{
+  "snapshot": "<UUID>",
+  "template": "Save {value} in Green",
+  "expected": "Saved {value} Green",
+  "value": "Orvii",
+  "actions": [
+    {"op":"type","target":0,"text":"Orvii"},
+    {"op":"select","target":2},
+    {"op":"click","target":3}
+  ]
+}
+```
+
+Reset, observe and call `doppel_replay` with the new snapshot, the same template and expected status, and a new value. Omit `actions`.
+
+## Action cache
+
+<img src="lab/assets/animations/action-cache.svg" width="100%" alt="Illustrative model planning and cached replay">
+
+A match requires the same window, process, initial state, template and expected result. Each replay checks intermediate state. A mismatch stops further actions. Earlier actions stay applied. The illustration shows example timing. An MCP client may make its own model calls.
+
+Records in the system cache under `orvii-doppel/rust-v1` contain step types, target indices and digests. Use the **Action cache** tab or `--cache-list` and `--cache-forget FULL_ID`. The Rust format is separate from older Lab records.
+
+## Optional model
+
+For **Run workflow** on a Linux window, set `DOPPEL_BASE_URL`, `DOPPEL_MODEL` and `DOPPEL_API_KEY` in the launching environment. On a cache miss the Rust client can request one batch from an OpenAI-compatible Chat Completions endpoint. Use HTTPS or local loopback HTTP. **Replay** never contacts the provider.
+
+Choose a non-sensitive test window. Review the local approval before sharing window text and before each action. Verify that the result matches the expected status. A visible label alone cannot prove an external operation succeeded.
+
+## Migration status
+
+The original Python desktop and TypeScript Lab remain available for reference. They are outside this build. Windows input, independent desktops, Office, remote control, OCR, Cua and the OpenCode SDK have not yet been ported. The current backend supports text-only AT-SPI, direct model planning and MCP.
+
+```sh
+cargo test --locked
+cargo clippy --locked --all-targets -- -D warnings
+```
+
+<details>
+<summary><b>Previous Python desktop and Lab documentation</b></summary>
+
+<p align="center">
   <b>Give your AI its own desktop and cursor.</b><br>
   Keep using your computer while Doppel works. Connect an MCP client to control a Linux window through text.
 </p>
@@ -685,3 +777,5 @@ Scenes marked **Concept** show proposed features. Lab currently controls one win
 <p align="center">
   <img src="lab/assets/animations/footer.svg" width="100%" alt="Doppel by Orvii">
 </p>
+
+</details>

@@ -13,3 +13,7 @@ logs/
 data/workflows/
 .impeccable/mocks/
 .impeccable/questions/
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/

@@ -1,0 +1,28 @@
+[package]
+name = "doppel"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync", "io-std", "process"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rmcp = { version = "3", features = ["transport-io"] }
+anyhow = "1"
+sha2 = "0.10"
+uuid = { version = "1", features = ["v4"] }
+tempfile = "3"
+dirs = "6"
+reqwest = { version = "0.12", default-features = false, features = ["json","rustls-tls"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+atspi = { version = "0.30", features = ["zbus"] }
+gtk = "0.19"
+
+[profile.dev]
+debug = 0

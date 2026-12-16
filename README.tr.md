@@ -5,6 +5,79 @@
 <h1 align="center">Doppel</h1>
 
 <p align="center">
+  <b>Tauri 2 · Rust · MCP</b><br>
+  Linux penceresini metinle yönet. Doğrulanmış bir görevi yeni bir değerle tekrarla.
+</p>
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="#kurulum-ve-deneme">Kurulum</a> ·
+  <a href="#mcp">MCP</a> ·
+  <a href="https://github.com/Orvii/doppel/tree/master">Önceki masaüstü uygulaması</a>
+</p>
+
+<img src="lab/assets/animations/text-only.svg" width="100%" alt="Form alanları ve numaralı erişilebilirlik ağacı">
+
+## Kurulum ve deneme
+
+Bu dalda arka uç [src-tauri](src-tauri/) altında tamamen Rust ile çalışır. [Arayüz](ui/) için yerel HTML, CSS ve JavaScript kullanılır. Masaüstü uygulaması, MCP sunucusu ve demo tek bir çalıştırılabilir dosyadan açılır. Python, Bun, Node veya yerel HTTP sunucusu gerekmez.
+
+Rust, Cargo, GTK 3 ve WebKitGTK 4.1 geliştirme paketlerini kur. Arayüz için grafik oturumu, gerçek pencere kontrolü için AT-SPI ve oturum veri yolu gerekir. Fedora 45 üzerinde denendi.
+
+```sh
+git clone -b tauri-rust https://github.com/Orvii/doppel.git
+cd doppel/src-tauri
+cargo build --locked
+./target/debug/doppel --demo
+./target/debug/doppel
+```
+
+Komut satırı demosu geçici önbellek ve Rust içinde çalışan bir form kullanır. Önce **Orvii** yazar, **Green** seçer ve **Save** düğmesine basar. Ardından aynı adımları **Berkay** ile tekrarlar. İki çalıştırmada da adımlar önceden belirlenmiştir. Masaüstünde **Run demo** ile oluşturduğun kayıt uygulama kapansa da saklanır.
+
+## MCP
+
+```sh
+./target/debug/doppel --mcp-config
+./target/debug/doppel --windows
+./target/debug/doppel --mcp-config --atspi "$PID" "$WINDOW_ID"
+```
+
+İlk komut demo ayarını üretir. Gerçek pencere için ikinci komutun çıktısından bir PID ve pencere kimliği seçip üçüncü komutta kullan. Masaüstünde **MCP** sekmesi seçili pencerenin ayarını üretir. İstemci aynı Rust programını `--mcp` ile başlatıp stdio üzerinden konuşur.
+
+1. `doppel_observe` ile numaralı pencere metnini ve tek kullanımlık durum kimliğini al.
+2. `doppel_preview` ile önbelleği kontrol et. Bu işlem durum kimliğini tüketmez.
+3. Eşleşme yoksa `doppel_record` ile en fazla dört farklı hedefte işlem yap. Beklenen durum görülürse akış kaydedilir.
+4. Demoda `doppel_reset_demo` ile formu sıfırla ve yeniden oku. Gerçek pencerede başlangıç durumunu kendin geri getir.
+5. `doppel_replay` ile aynı şablonu ve yeni bir değeri gönder. Eşleşme yoksa hiçbir adım uygulanmaz.
+
+Tek seferlik işlemler için `doppel_act` kullanılabilir. [Örnek JSON](README.md#connect-an-mcp-client) yerleşik formu kullanır.
+
+## İşlem önbelleği
+
+<img src="lab/assets/animations/action-cache.svg" width="100%" alt="Temsili planlama ve önbellekten tekrar">
+
+Pencere, süreç, başlangıç durumu, görev şablonu ve beklenen sonuç eşleşmelidir. Her adımdan sonra durum kontrol edilir. Beklenmeyen bir değişiklikte akış durur. Önceki adımlar geri alınmaz. Animasyondaki süreler temsilidir. MCP istemcisinin kendi model çağrıları olabilir.
+
+Sistem önbelleğindeki `orvii-doppel/rust-v1` klasörü işlem türlerini, hedef numaralarını ve özetleri tutar. Kayıtları **Action cache** sekmesinden veya `--cache-list` ve `--cache-forget TAM_KIMLIK` ile yönetebilirsin. Rust sürümü eski Lab kayıtlarını kullanmaz.
+
+## İsteğe bağlı model
+
+Gerçek pencerede **Run workflow** kullanmadan önce uygulamayı başlattığın ortamda `DOPPEL_BASE_URL`, `DOPPEL_MODEL` ve `DOPPEL_API_KEY` tanımla. Rust istemcisi önbellekte eşleşme bulamazsa OpenAI uyumlu bir Chat Completions adresinden tek bir işlem grubu isteyebilir. HTTPS veya yerel bağlantı için HTTP kullan. **Replay** sağlayıcıya istek göndermez.
+
+Hassas veri içermeyen bir test penceresi seç. Metin paylaşımı ve her eylem için yerel onay penceresini kontrol et. Beklenen etiketin görünmesi, harici bir işlemin başarıyla tamamlandığını tek başına kanıtlamaz.
+
+## Geçiş durumu
+
+Python masaüstü ve TypeScript Lab kaynakları önceki sürümü inceleyebilmek için korunuyor. Rust uygulaması bunları derlemiyor veya çalıştırmıyor. Windows girdi desteği, bağımsız masaüstü, Office, uzak kontrol, OCR, Cua ve OpenCode SDK henüz taşınmadı. Şu an metin tabanlı AT-SPI, doğrudan model bağlantısı ve MCP kullanılabilir.
+
+```sh
+cargo test --locked
+cargo clippy --locked --all-targets -- -D warnings
+```
+
+<details>
+<summary><b>Önceki Python ve Lab sürümlerinin belgeleri</b></summary>
+
+<p align="center">
   <b>Yapay zekânın kendi masaüstü ve imleci olsun.</b><br>
   Doppel çalışırken bilgisayarını kullanmaya devam et. Bir MCP istemcisi bağlayarak Linux penceresini metin üzerinden yönet.
 </p>
@@ -1228,3 +1301,5 @@ Komutları `lab/` klasöründe çalıştır. Yerel Linux sürücüsü için Rust
 <p align="center">
   <img src="lab/assets/animations/footer.svg" width="100%" alt="Orvii tarafından geliştirilen Doppel">
 </p>
+
+</details>

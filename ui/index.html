@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Doppel</title>
+    <link rel="stylesheet" href="app.css" />
+    <script src="view.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="mark.svg" width="34" height="34" alt="" />Doppel</div>
+      <nav>
+        <button data-tab="workspace" class="active">Workspace</button
+        ><button data-tab="cache">Action cache</button><button data-tab="mcp">MCP</button>
+      </nav>
+      <div class="local"><i></i> Local session</div>
+    </header>
+    <main>
+      <section id="workspace">
+        <div class="intro">
+          <div>
+            <small>01 / WORKSPACE</small>
+            <h1>Run a workflow</h1>
+          </div>
+          <div class="picker">
+            <select aria-label="Target window" id="target">
+              <option>Demo form</option></select
+            ><button
+              class="square"
+              id="reload"
+              title="Find Linux windows"
+              aria-label="Find Linux windows"
+            >
+              ↻
+            </button>
+          </div>
+        </div>
+        <div class="columns">
+          <article>
+            <div class="top">
+              <img src="poz-bosta.svg" width="58" height="58" id="agent" alt="" />
+              <div>
+                <h2 id="name">Save a preference</h2>
+                <p id="mode">Offline demo · No API key</p>
+              </div>
+            </div>
+            <form id="task">
+              <div id="fields" hidden>
+                <label
+                  >Task template<input
+                    id="template"
+                    maxlength="1000"
+                    placeholder="Enter {value} and click Save"
+                /></label>
+                <label
+                  >Expected status<input id="expected" maxlength="300" placeholder="Saved {value}"
+                /></label>
+              </div>
+              <label id="value-label"
+                ><span id="field-name">Name</span
+                ><input id="value" value="Orvii" maxlength="1000" autocomplete="off"
+              /></label>
+              <div id="sequence">
+                <span>01</span>
+                <div>Type the name</div>
+                <b>Name</b> <span>02</span>
+                <div>Select a color</div>
+                <b><i></i> Green</b> <span>03</span>
+                <div>Save the form</div>
+                <b>Save</b>
+              </div>
+              <p id="tip">Change the name after your first run to reuse the recorded steps.</p>
+              <div class="buttons">
+                <button id="run" class="primary">Run demo <strong>→</strong></button
+                ><button id="preview" type="button" hidden>Preview</button
+                ><button id="replay" type="button" hidden>Replay</button>
+              </div>
+            </form>
+          </article>
+          <article class="window">
+            <div class="head">
+              <div>
+                <small>WINDOW TEXT</small>
+                <h2 id="window-name">Demo form</h2>
+              </div>
+              <button id="observe">Read again</button>
+            </div>
+            <div id="rows"></div>
+            <div class="stats">
+              <div><span>Cache</span><b id="hit">—</b></div>
+              <div><span>Model calls</span><b id="turns">—</b></div>
+              <div><span>Images</span><b id="images">—</b></div>
+              <div><span>Actions</span><b id="actions">—</b></div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="cache" hidden>
+        <small>02 / LOCAL STORAGE</small>
+        <h1>Action cache</h1>
+        <article>
+          <h2>Recorded workflows</h2>
+          <p>
+            Records contain action types, target numbers and state digests. Removing a record
+            prevents its next replay.
+          </p>
+          <div id="records"></div>
+        </article>
+      </section>
+      <section id="mcp" hidden>
+        <small>03 / CONNECTION</small>
+        <h1>Connect an MCP client</h1>
+        <article>
+          <h2 id="scope">Demo form</h2>
+          <p>
+            Use this configuration in a client that accepts mcpServers JSON. Each client starts its
+            own Rust process. Reconnect if the target window changes.
+          </p>
+          <label>Server configuration<textarea id="config" rows="12" readonly></textarea></label>
+          <button id="copy">Copy configuration</button>
+        </article>
+      </section>
+      <footer role="status" id="notice">Loading local workspace…</footer>
+    </main>
+  </body>
+</html>
