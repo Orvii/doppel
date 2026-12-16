@@ -70,13 +70,8 @@ ROZET_CAP = 34.0
 ROZET_BOSLUK = 7.0
 
 
-#: Gözler. `varliklar/svg/gozler.svg` içindeki "genis" gözlerin
-#: konumları — dar gözler 16 pikselde tek bir gri piksele iniyor ve
-#: siluet gözsüz bir lekeye dönüyor. Geniş göz orada iki koyu nokta
-#: bırakıyor ve maskot tanınıyor.
-GOZLER = ((39.18, 37.60, 11.0), (59.03, 37.53, -14.6))
-GOZ_EN, GOZ_BOY = 12.20, 10.67
-
+#: Küçük boyutta vizör oyuk, gözler gövdeyle aynı renkte iki ışık.
+GOZLER = ((36.8, 52.0), (59.2, 52.0))
 
 #: Tepsi ipucunda görünen durum adları. Pencere içindekiyle aynı olmak
 #: zorunda değil: orada "Ready" bir başlık, burada bir cümle sonu.
@@ -130,22 +125,11 @@ def _kare(boyut: int, renk: QColor, noktalar: list[QPointF],
             yol.moveTo(nokta) if i == 0 else yol.lineTo(nokta)
         yol.closeSubpath()
         p.drawPath(yol)
-        # Gözler siluetten **oyuluyor**, üstüne koyu bir şekil
-        # çizilmiyor: tepsinin zemini açık da olabilir koyu da ve
-        # sabit renkli bir göz açık zeminde kayboluyor.
         p.setCompositionMode(QPainter.CompositionMode.CompositionMode_Clear)
-        for x, y, aci in GOZLER:
-            p.save()
-            p.translate(x, y)
-            p.rotate(aci)
-            p.drawRoundedRect(
-                QRectF(-GOZ_EN / 2, -GOZ_BOY / 2, GOZ_EN, GOZ_BOY),
-                GOZ_BOY / 2, GOZ_BOY / 2,
-            )
-            p.restore()
-        p.setCompositionMode(
-            QPainter.CompositionMode.CompositionMode_SourceOver
-        )
+        p.drawRoundedRect(QRectF(19, 34, 58, 36), 17, 17)
+        p.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
+        for x, y in GOZLER:
+            p.drawRoundedRect(QRectF(x - 5.5, y - 7.5, 11, 15), 5.5, 5.5)
     else:
         pay = boyut * 0.12
         p.drawRoundedRect(

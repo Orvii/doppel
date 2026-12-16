@@ -7,7 +7,7 @@ olarak yazıyor, üstüne de hepsini tek karede gösteren bir tabaka.
 
 Neden gerekli: bu SVG'ler `scripts/svg_yap.py` tarafından hesaplanarak
 üretiliyor ve dosyaya bakarak neye benzediklerini anlamak mümkün değil —
-gövde 140 noktalı bir çokgen. Bir sabiti değiştirip yeniden ürettiğinde
+gövde 160 noktalı bir çokgen. Bir sabiti değiştirip yeniden ürettiğinde
 sonucu görmenin tek yolu render etmek.
 
 **Zemin koyu.** Varlıkların rengi maskotun teni ve beyaz zeminde 1.2:1
@@ -33,11 +33,7 @@ HEDEF = KOK / "varliklar" / "onizleme"
 #: hem eğrileri hem de göz kapsüllerinin uçlarını görünür kılıyor.
 BOYUT = 256
 
-#: İki zemin, çünkü varlıkların iki katmanı var. Gövde ve nesneler ten
-#: rengiyle çizilip koyu yüzeyin üstünde duruyor; gözler ise **gövdenin
-#: içine** koyu renkle oyuluyor. Hepsini koyu zemine koyunca gözler
-#: kendi rengiyle aynı zeminde kaybolmuştu — ilk üretimde on iki kare
-#: tamamen boş çıktı.
+#: Parlak gözler koyu zeminde, koyu vizör ise gövde renginde okunur.
 ZEMIN_KOYU = "#1C1C1C"
 ZEMIN_TEN = "#E7BABD"
 
@@ -72,7 +68,7 @@ def main() -> int:
     def kare(cizici: QSvgRenderer, eleman: str | None = None,
              ad: str = "") -> QImage:
         im = QImage(BOYUT, BOYUT, QImage.Format.Format_ARGB32)
-        im.fill(QColor(ZEMIN_TEN if ad.startswith("goz-") else ZEMIN_KOYU))
+        im.fill(QColor(ZEMIN_TEN if ad == "vizor" else ZEMIN_KOYU))
         p = QPainter(im)
         p.setRenderHint(QPainter.RenderHint.Antialiasing, True)
         if eleman is None:

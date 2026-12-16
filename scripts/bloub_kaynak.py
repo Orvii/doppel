@@ -1,31 +1,20 @@
-"""Bloub siluetini kaynak SVG'den okuyup pozlara çevirir.
+"""Kulak uçlarının poz geçişlerinde kaymaması için tek kontur kullanılır.
 
-Gövdenin şeklini kendim çizmeyi denedim — süperelips artı yarıçapa binen
-dalga — ve karakteri tutmadı: düğmeye benziyordu. Asıl siluet
-`varliklar/kaynak/bloub.svg` içinde ve buradan geliyor.
-
-**Yol noktalara çevriliyor.** Kaynak 64 kübik eğriden oluşuyor ve
-aralarında geçiş yapmak için hepsinin aynı sayıda noktaya inmesi
-gerekiyor. `QPainterPath.pointAtPercent` yolu yay uzunluğuna göre
-örneklüyor, yani noktalar çevre boyunca eşit aralıklı çıkıyor. Ham
-düğüm noktalarını almak eşit aralık vermezdi ve pozlar arası geçişte
-şekil dalgalanırdı.
-
-Pozlar aynı siluetten türüyor: enine/boyuna esneme, merkeze göre yarıçap
-dalgası, ve nefes için hafif şişme. Böylece bekleme, iş, ofis ve düşünme
-farklı görünüyor ama hepsi **aynı karakteri** taşıyor. Sıfırdan başka
-şekiller çizseydim maskot her işte başka bir yaratığa dönerdi.
+96 birimlik sahnede bütün pozlar aynı sıradaki 160 noktadan oluşur.
+Başı esnetirken kulakları ayrı ayrı çevirmek, 32 pikselde bile
+bekleyen, düşünen ve çalışan yüzleri ayırt etmeyi kolaylaştırır.
 """
 
 from __future__ import annotations
 
 import math
 import re
+from xml.etree import ElementTree
 from pathlib import Path
 
 KAYNAK = Path(__file__).resolve().parent.parent / "varliklar" / "kaynak" / "bloub.svg"
 
-#: Hedef çizim alanı. Kaynak -125..125; buraya ölçekleniyor.
+#: Hedef çizim alanı. Kaynak -118..118; buraya ölçekleniyor.
 VB = 96.0
 MERKEZ = VB / 2
 
@@ -37,34 +26,24 @@ OLCEK_R = 39.0
 
 
 def _govde_yolu() -> str:
-    metin = KAYNAK.read_text(encoding="utf-8")
-    yollar = re.findall(r'd="(M91\.51[^"]+)"', metin)
-    if not yollar:
+    govde = ElementTree.parse(KAYNAK).find(".//*[@id='govde']")
+    if govde is None:
         raise SystemExit("the source SVG has no body path")
-    return yollar[0]
-
-
-def _goz_matrisleri() -> list[tuple[float, ...]]:
-    metin = KAYNAK.read_text(encoding="utf-8")
-    return [
-        tuple(float(x) for x in m.split(","))
-        for m in re.findall(r'transform="matrix\(([^)]+)\)"', metin)
-    ]
+    return govde.attrib["d"]
 
 
 def taban_noktalari(adet: int = NOKTA) -> list[tuple[float, float]]:
     """Kaynak siluetini `adet` eşit aralıklı noktaya indirger."""
     from PySide6.QtGui import QPainterPath
 
-    from PySide6.QtCore import QPointF  # noqa: F401  (Qt yol için gerekli)
-
     yol = QPainterPath()
     _yolu_kur(yol, _govde_yolu())
 
     noktalar = []
+    uzunluk = yol.length()
     for i in range(adet):
-        p = yol.pointAtPercent(i / adet)
-        # Kaynak -125..125 aralığında ve merkezi sıfırda; hedefe ölçekle.
+        p = yol.pointAtPercent(yol.percentAtLength(uzunluk * i / adet))
+        # Kaynak -118..118 aralığında ve merkezi sıfırda; hedefe ölçekle.
         k = OLCEK_R / 96.0
         noktalar.append((MERKEZ + p.x() * k, MERKEZ + p.y() * k))
     return noktalar
@@ -93,49 +72,30 @@ def _yolu_kur(yol, d: str) -> None:
     yol.closeSubpath()
 
 
-def poz(taban, en: float = 1.0, boy: float = 1.0, sis: float = 0.0,
-        don: float = 0.0):
-    """Tabanı esnetip döndürerek bir poz üretir.
-
-    `en`/`boy` esneme, `sis` her yöne büyüme, `don` derece cinsinden
-    dönme. Hepsi aynı siluetten türüyor, yani maskot her işte başka bir
-    yaratığa dönmüyor.
-
-    Yarıçapa dalga bindirmeyi de denedim ve bu siluette çalışmıyor:
-    şekil zaten loblu ve ikinci bir dalga girişim yapıp yumru bir şeye
-    dönüştürüyor. Çizip baktım — `hata` pozu tanınmaz hâldeydi. Kendi
-    süperelipsimde çalışan şey, karakteri olan bir siluette çalışmıyor.
-    """
+def poz(taban, en: float = 1.0, boy: float = 1.0, don: float = 0.0,
+        sol: float = 0.0, sag: float = 0.0, yukari: float = 0.0):
+    """Kulak uçları hareket ederken köklerinin gövdeyle bağı korunur."""
     r = math.radians(don)
     c, sn = math.cos(r), math.sin(r)
     cikti = []
     for x, y in taban:
-        dx, dy = (x - MERKEZ) * en * (1.0 + sis), (y - MERKEZ) * boy * (1.0 + sis)
-        cikti.append((MERKEZ + dx * c - dy * sn, MERKEZ + dx * sn + dy * c))
+        agirlik = max(0.0, (27 - y) / 13) * min(1.0, abs(x - MERKEZ) / 19)
+        egim = (sol if x < MERKEZ else sag) * agirlik
+        dx = (x - MERKEZ) * en + egim
+        dy = (y - MERKEZ) * boy + abs(egim) * 0.38
+        cikti.append((MERKEZ + dx * c - dy * sn, MERKEZ + dx * sn + dy * c - yukari))
     return cikti
 
 
-#: Pozlar. Her animasyon iki poz arasında gidip geliyor ve aradaki fark
-#: hareketin karakteri.
-#:
-#: - bekleme: yalnızca nefes — hafif şişip iniyor
-#: - iş: eni ve boyu ters yönde değişiyor, sıkışıp geniyor
-#: - ofis: dikleşiyor, belgeye doğru eğilmiş gibi
-#: - düşünme: dalga geziniyor, kaynıyor
 POZLAR = {
-    # Bekleme: yalnızca nefes.
-    "bosta":   dict(sis=0.0),
-    "bosta-b": dict(sis=0.035),
-    # İş: sıkışıp geniyor, hafifçe sağa sola yatıyor.
-    "is":      dict(en=1.07, boy=0.93, don=-4.0),
-    "is-b":    dict(en=0.94, boy=1.06, don=4.0),
-    # Ofis: dikleşiyor, belgeye doğru eğilmiş gibi. Ağır ve dengeli.
-    "ofis":    dict(en=0.90, boy=1.10, don=-2.0),
-    "ofis-b":  dict(en=0.93, boy=1.07, sis=0.02, don=2.0),
-    # Düşünme: yavaşça dönüyor — kafasında bir şey çeviriyor.
-    "dusun":   dict(don=-11.0, sis=0.01),
-    "dusun-b": dict(don=11.0, sis=0.01),
-    # Hata: yayılıp çöküyor.
-    "hata":    dict(en=1.12, boy=0.86, don=-6.0),
-    "bitti":   dict(sis=0.02),
+    "bosta":   dict(),
+    "bosta-b": dict(boy=1.035, sol=2, sag=-1, yukari=1),
+    "is":      dict(en=1.055, boy=0.94, don=-3, sol=-4, sag=-2),
+    "is-b":    dict(en=0.975, boy=1.04, don=3, sol=2, sag=4),
+    "ofis":    dict(en=0.95, boy=1.04, don=-4, sol=3, sag=-1),
+    "ofis-b":  dict(en=0.98, boy=0.99, don=1, sol=1, sag=-3, yukari=-2),
+    "dusun":   dict(don=-8, sol=-3, sag=1),
+    "dusun-b": dict(don=5, sol=1, sag=5, yukari=1),
+    "hata":    dict(en=1.06, boy=0.89, sol=-6, sag=6, yukari=-3),
+    "bitti":   dict(en=1.02, boy=1.02, sol=1, sag=-1, yukari=3),
 }

@@ -274,6 +274,10 @@ If the control cannot be found any more the workflow **stops** rather
 than clicking the recorded coordinate: if the control is gone, the screen
 is not the screen that was recorded, and something else is there now.
 
+**Agent expressions.** The twin ears move with the agent’s activity. Its
+visor follows the target, and the eyes change with the current tool.
+[Preview the eight expressions](varliklar/onizleme/ajan.gif).
+
 **Tray icon and a global shortcut.** The tray icon is the mascot, tinted
 by state, with a corner badge when the agent wants approval or has been
 stopped — the system accent colour is user-chosen and can land close to
@@ -371,10 +375,6 @@ The most useful section in any README.
   the safety gate. There is one layer of protection — every install asks
   for approval and the full code is shown on the approval screen. A real
   sandbox (separate process, restricted imports) was never written.
-- **The mascot silhouette is not ours.** `varliklar/kaynak/bloub.svg` was
-  handed to the project and its licence is unclear; every pose derives from
-  it. Drawing our own silhouette did not hold the character. For anyone
-  reusing this, that is a blocker.
 - **The audit log is never pruned.** `runs/` grows forever. Repeat
   detection only looks at the last 14 days, but the files stay.
 - **Turkish is still in the code, deliberately.** Identifiers, comments
@@ -571,5 +571,6 @@ missing, what is broken" is fair game.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). The mascot silhouette is the exception noted
-above; do not assume it comes with the code.
+MIT. See [LICENSE](LICENSE). The current mascot uses a new drawing.
+Older screenshots and earlier revisions may show the previous mascot,
+whose licence is unclear.

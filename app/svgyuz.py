@@ -1,22 +1,9 @@
-"""SVG pozlarından şekil değiştiren, motorla canlandırılan yüz.
+"""Kulaklar, vizör ve gözler aynı gövde dönüşümünü paylaşır.
 
-Varlıklar `varliklar/svg/` altında ve `scripts/svg_yap.py` üretiyor:
-her poz bir `poz-*.svg`, gözler ayrı bir `gozler.svg`.
-
-**Gövde şekil değiştiriyor.** Tek bir şekli ezip germek sadeydi ve öyle
-göründü. Burada gövde pozlar arasında geçiyor: bekleme yavaşça nefes
-alıyor, iş sıkışıp geniyor, ofis dikleşip belgeye benziyor, düşünme
-bulutlaşıyor. Bütün pozlar aynı nokta sayısında üretildiği için geçiş
-noktaları karıştırmaktan ibaret — farklı sayıda olsalardı ara karelerde
-şekil bozulurdu.
-
-**Gözler ayrı.** Gövde şekil değiştirirken gözler kendi başına kayıyor.
-Çalışırken bakış gerçek koordinata gidiyor: ajan ekranın sağ altına
-tıklayacaksa gözler oraya bakıyor. Boştayken yavaşça sağa sola
-geziniyor — buradaki tek uydurma hareket bu ve anlamı var: hiçbir şey
-olmuyor, bekliyorum.
-
-Hareketin tamamı `motion` ile: kare başına sabit adım yok.
+Komut çubuğunda yüz yaklaşık 32 piksele kadar küçülür. Gözler ayrı
+SVG grupları olduğu için kırpma, ifade ve bakış yönü bağımsız değişir.
+Vizör bakışın bir bölümünü izler, böylece en uç konumda bile açık renkli
+gözlerin arkasında koyu bir zemin kalır. Hareketi ortak saat sürer.
 """
 
 from __future__ import annotations
@@ -62,6 +49,7 @@ ARAC_ANIMASYON = {
 
 #: Araçtan göz türüne.
 ARAC_GOZ = {
+    "wait": "merak",
     "screenshot": "genis", "zoom": "genis", "switch_display": "genis",
     "read_ui_tree": "genis", "cursor_position": "genis",
     "type": "kisik", "key": "kisik", "hold_key": "kisik",
@@ -73,7 +61,7 @@ ARAC_GOZ = {
     "remote_read": "sarhos", "remote_write": "sarhos", "remote_run": "sarhos",
 }
 
-DURUM_GOZ = {"hata": "kizgin", "bitti": "gulen", "bakiyor": "genis",
+DURUM_GOZ = {"dusunuyor": "merak", "hata": "kizgin", "bitti": "gulen", "bakiyor": "genis",
              "yaziyor": "kisik"}
 
 #: Durumdan animasyona. `RunRing.begin()` "dusunuyor" diyor ve bu tablo
@@ -83,10 +71,9 @@ DURUM_ANIMASYON = {
     "tikliyor": "is", "yaziyor": "is", "hata": "hata", "bitti": "bitti",
 }
 
-#: Gözün kaçabileceği en uzak yer, 96'lık ızgarada. 7'de bakış hiç
-#: okunmuyordu: yüz halkanın içinde ~32 piksele düşüyor ve 7 birim orada
-#: 2.3 piksel ediyor.
-GAZE = 13.0
+#: Göz vizörün içinde, vizör de başın içinde hareket eder.
+GAZE = 4.0
+VIZOR_X, VIZOR_Y = 4.5, 3.5
 
 #: "Bitti" pozu bu kadar duruyor, sonra beklemeye dönülüyor.
 #:
@@ -102,10 +89,10 @@ BITTI_SURESI = 1.6
 #: 2B karikatürün klasik hilesi: profil ayrı bir çizim değil, iki gözün
 #: baktığı yöne kayması ve uzaktakinin küçülmesi. Ayrı bir profil
 #: silueti çizmek iki poz kümesi demek olurdu ve aralarındaki geçiş
-#: pozları eşleştirme problemi haline gelirdi — gövde 140 noktalı bir
+#: pozları eşleştirme problemi haline gelirdi — gövde 160 noktalı bir
 #: çokgen ve iki farklı çokgen arasında yumuşak geçiş yok.
-PROFIL_KAYMA = 16.0
-PROFIL_UZAK = 0.24
+PROFIL_KAYMA = 6.0
+PROFIL_UZAK = 0.52
 PROFIL_DARALMA = 0.12
 
 #: Boştayken bakışın gezinme aralığı, saniye.
@@ -143,7 +130,9 @@ def _poz_noktalari(ad: str) -> list[QPointF]:
 
 def _gozler_renkli(t: Tokens) -> QByteArray:
     metin = (SVG_DIZIN / "gozler.svg").read_text(encoding="utf-8")
-    return QByteArray(metin.replace(YER_OYUK, t.background).encode("utf-8"))
+    # Açık temada da gözlerin altındaki vizör koyu kalır.
+    vizor = t.background if t.dark else "#22232C"
+    return QByteArray(metin.replace(YER_OYUK, vizor).encode("utf-8"))
 
 
 class SvgYuz(QWidget):
@@ -334,9 +323,8 @@ class SvgYuz(QWidget):
         painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(QColor(self._govde_rengi()))
         painter.drawPath(self._govde_yolu())
+        self._gozleri_ciz(painter)
         painter.restore()
-
-        self._gozleri_ciz(painter, s)
         painter.restore()
 
     def _govde_rengi(self) -> str:
@@ -350,7 +338,7 @@ class SvgYuz(QWidget):
 
         if self._hata:
             return self.t.critical
-        return _blend(self.t.accent, 0.74, self.t.background)
+        return _blend(self.t.accent, 0.88, self.t.background)
 
     def taban_yolu(self) -> QPainterPath:
         """Nötr siluet — eller bunun küçültülmüş hâli.
@@ -383,13 +371,17 @@ class SvgYuz(QWidget):
         yol.closeSubpath()
         return yol
 
-    def _gozleri_ciz(self, painter: QPainter, s: float) -> None:
+    def _gozleri_ciz(self, painter: QPainter) -> None:
         tur = "kapali" if self._blink > 0.0 else self._goz
-        pr = self._profil.value
-        dx = self._gaze_x.value * GAZE + pr * PROFIL_KAYMA
-        # Gövde ezilince gözler onunla gidiyor; sabit kalsalar yüzün
-        # içinde kayıyormuş gibi görünürdü.
-        dy = self._gaze_y.value * GAZE - s * 8.6
+        pr = max(0.0, min(1.0, self._profil.value))
+        x = max(-1.0, min(1.0, self._gaze_x.value))
+        y = max(-1.0, min(1.0, self._gaze_y.value))
+        # Düşünürken panel hafifçe yükselir, belge işinde satıra iner.
+        yukseklik = {"dusun": -2.0, "ofis": 2.0, "bitti": -2.0}.get(self._anim, 0.0)
+        painter.translate(pr * PROFIL_KAYMA + x * VIZOR_X * (1 - pr),
+                          y * VIZOR_Y + yukseklik)
+        self._gozler.render(painter, "vizor", self._gozler.boundsOnElement("vizor"))
+        dx, dy = x * GAZE, y * GAZE
         for yon in ("sol", "sag"):
             ad = f"goz-{tur}-{yon}"
             if not self._gozler.elementExists(ad):

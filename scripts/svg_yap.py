@@ -1,165 +1,82 @@
-"""Ajanın SVG varlıklarını üretir.
+"""SVG dosyaları tek başına da uygulamadaki gibi görünsün.
+
+Pozlar yüzün tamamını taşır. Qt, gövdenin 160 noktasını karıştırır ve
+bakış yönünü canlı değiştirmek için vizörle gözleri ayrı katmandan alır.
+İki çizimin ölçüleri aynı tanımlardan gelir.
 
     python scripts/svg_yap.py
-
-Neden elle yazılmış `.svg` değil de üreten bir betik: gövde bir eğri ve
-onu elle uydurulmuş sayılarla yazmak eğriyi yanlış yapmanın en kolay
-yolu. Burada hesaplanıyor; oranı değiştirmek istediğinde tek sabiti
-değiştirip yeniden üretiyorsun.
-
-**Bütün pozlar aynı nokta sayısında.** Kritik olan bu: nokta sayıları
-aynıysa iki şekil arasında geçiş, noktaları teker teker karıştırmaktan
-ibaret. Farklı sayıda olsalardı şekil değiştirmek yol eşleştirme problemi
-olurdu ve ara karelerde şekil bozulurdu.
-
-Gövdenin biçimi süperelips tabanı artı yarıçapa binen bir dalga:
-
-    x = |cosθ|^(2/n)·en · R · (1 + genlik·cos(lob·θ + faz))
-
-Süperelips köşeyi verir — `rx` ile yuvarlatılan bir dikdörtgenin köşesi
-dairesel yay ve kenara bağlandığı yerde eğrilik sıçrar, süperelipste
-süreklidir. Dalga da bulutumsu çıkıntıları verir. Superformula da
-denendi ve içbükey yıldızlar üretti; çıkıntıların **dışa** dönmesi
-gerekiyordu.
-
-Gözler ayrı parçalar (`goz-<tür>-<taraf>`). Qt tek tek eleman
-çizebiliyor, yani gövde şekil değiştirirken gözler kendi başına
-kayabiliyor.
-
-Renkler yer tutucu; yükleme anında temadan gelenlerle değişiyor.
 """
 
 from __future__ import annotations
 
-import math
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from bloub_kaynak import POZLAR as KAYNAK_POZLAR  # noqa: E402
-from bloub_kaynak import poz as poz_uret  # noqa: E402
-from bloub_kaynak import taban_noktalari  # noqa: E402
+from bloub_kaynak import POZLAR, taban_noktalari, poz  # noqa: E402
 
 HEDEF = Path(__file__).resolve().parent.parent / "varliklar" / "svg"
-
-#: Çizim alanı.
-VB = 96.0
-MERKEZ = VB / 2
-YARICAP = 36.0
-
-#: Gövdenin nokta sayısı. Bütün pozlarda aynı olmak **zorunda**, yoksa
-#: aralarında geçiş yapılamaz. 140 nokta 40 piksele küçültüldüğünde bile
-#: pürüzsüz ve poz başına 2 KB.
-NOKTA = 140
-
-#: Yer tutucu renkler.
 RENK_GOVDE = "#E7BABD"
 RENK_OYUK = "#1C1C1C"
+RENK_ISIK = "#FFF3EB"
+GOZ_KONUM = ((36.8, 52.0, -3.0), (59.2, 52.0, 4.0))
+GOZ_W, GOZ_H = 11.0, 10.5
 
-#: Göz ölçüleri kaynak SVG'den geliyor, uydurma değil.
-#:
-#: Kaynakta göz 30x15'lik yuvarlak uçlu bir kapsül — yani **yatay**,
-#: benim ilk yaptığım dikey yarık değil. Merkezleri ve eğimleri de
-#: oradan: (+11) ve (-14.6) derece. İkisi birbirinin tam aynası değil ve
-#: simetrikleştirmek karakteri öldürüyor; elle çizilmiş olmasının izi bu.
-GOZ_KONUM = ((39.18, 37.60, 11.0), (59.03, 37.53, -14.6))
-GOZ_W, GOZ_H = 12.2, 6.1
+# Vizörün alt kenarı üstünden daha düz. İki göz tek bir panele oturuyor.
+VIZOR = (
+    f'<path fill="{RENK_OYUK}" d="M48 35 C67 35 76 38 76 52 '
+    'C76 66 66 69 48 69 C30 69 20 66 20 52 C20 38 29 35 48 35Z"/>'
+)
 
-#: Pozlar artık kaynak siluetten türüyor. Kendi süperelipsimi denedim
-#: ve karakteri tutmadı — düğmeye benziyordu. `scripts/bloub_kaynak.py`
-#: asıl silueti okuyup esnetiyor, yani bütün pozlar aynı yaratık.
-POZLAR = KAYNAK_POZLAR
-
-
-def yol(noktalar) -> str:
-    bas = noktalar[0]
-    kalan = " ".join(f"L{x:.2f} {y:.2f}" for x, y in noktalar[1:])
-    return f"M{bas[0]:.2f} {bas[1]:.2f} {kalan} Z"
-
-
-def goz(i: int, boy_carpani: float = 1.0, ek_egim: float = 0.0) -> str:
-    """Tek bir göz: yuvarlak uçlu kapsül, kaynaktaki yerinde ve eğiminde."""
-    x, y, egim = GOZ_KONUM[i]
-    h = GOZ_H * boy_carpani
-    return (
-        f'<rect x="{-GOZ_W / 2:.2f}" y="{-h / 2:.2f}" '
-        f'width="{GOZ_W:.2f}" height="{h:.2f}" rx="{min(GOZ_W, h) / 2:.2f}" '
-        f'fill="{RENK_OYUK}" '
-        f'transform="translate({x:.2f} {y:.2f}) rotate({egim + ek_egim:.1f})"/>'
-    )
-
-
-def gulen(i: int) -> str:
-    """Gülen göz: yukarı kıvrılan yay."""
-    x, y, egim = GOZ_KONUM[i]
-    g = GOZ_W
-    return (
-        f'<path d="M{-g / 2:.2f} 0 Q0 {-g * 0.52:.2f} {g / 2:.2f} 0" '
-        f'fill="none" stroke="{RENK_OYUK}" stroke-width="{GOZ_H * 0.9:.2f}" '
-        f'stroke-linecap="round" '
-        f'transform="translate({x:.2f} {y + 1.5:.2f}) rotate({egim:.1f})"/>'
-    )
-
-
-#: Göz türleri: boy çarpanı ve ek eğim.
-#:
-#: Kızgın olanda ek eğim aynalı — iki göz ters yöne dönüyor. Aynı yöne
-#: eğik iki göz kızgın değil, sadece eğik duruyor.
+# Her göz için en, boy, eğim ve dikey kayma. İnce çizgiler de komut
+# çubuğunun en küçük boyutunda en az bir piksel kalınlığında olmalı.
 GOZLER = {
-    "normal": (1.0, 0.0, False),
-    "genis": (1.75, 0.0, False),
-    "kisik": (0.52, 0.0, False),
-    "kapali": (0.26, 0.0, False),
-    "kizgin": (0.9, 26.0, True),
+    "normal": tuple((GOZ_W, GOZ_H, aci, 0) for _, _, aci in GOZ_KONUM),
+    "genis": ((12, 16, -2, 0), (12, 16, 2, 0)),
+    "kisik": ((13, 5, 7, 1), (13, 5, -7, 1)),
+    "kapali": ((11, 3.2, 0, 2), (11, 3.2, 0, 2)),
+    "kizgin": ((14, 6, 28, 0), (14, 6, -28, 0)),
+    "sarhos": ((11, 4, 12, 1), (11, 14, -8, -1)),
+    "merak": ((11, 8, -7, 1), (11, 13, 6, -2)),
+    "gulen": ((12, 6, -5, 2), (12, 6, 5, 2)),
 }
 
-#: Simetrik olmayan göz türleri: (sol, sağ) ayrı ayrı (boy, ek eğim).
-#:
-#: Sarhoş bakış simetrik olamaz — iki göz aynı biçimde yarı kapalıysa
-#: yorgun görünüyor, sarhoş değil. Fark asimetride: biri neredeyse
-#: kapalı ve düşük, öteki fal taşı gibi açık ve ters eğik.
-ASIMETRIK = {
-    "sarhos": ((0.34, 14.0), (1.55, -9.0)),
-}
+POZ_GOZ = {"dusun": "merak", "is": "genis", "ofis": "kisik", "bitti": "gulen", "hata": "kizgin"}
+
+
+def goz(tur: str, i: int) -> str:
+    x, y, _ = GOZ_KONUM[i]
+    en, boy, aci, kayma = GOZLER[tur][i]
+    konum = f'transform="translate({x} {y + kayma}) rotate({aci})"'
+    if tur == "gulen":
+        return (f'<path d="M-6 1 Q0 -9 6 1" stroke="{RENK_ISIK}" fill="none" '
+                f'stroke-width="5" stroke-linecap="round" {konum}/>')
+    return (f'<rect x="{-en/2}" y="{-boy/2}" width="{en}" height="{boy}" '
+            f'rx="{min(en, boy)/2}" fill="{RENK_ISIK}" {konum}/>')
 
 
 def _svg(ic: str) -> str:
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VB:.0f} {VB:.0f}" '
-        f'width="{VB:.0f}" height="{VB:.0f}">\n'
-        f'  <!-- Üreten: scripts/svg_yap.py — elle düzenleme, betiği düzenle. -->\n'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">\n'
+        '  <!-- Üreten: scripts/svg_yap.py -->\n'
         f'  {ic}\n</svg>\n'
     )
 
 
-_TABAN = None
-
-
-def _taban():
-    global _TABAN
-    if _TABAN is None:
-        _TABAN = taban_noktalari()
-    return _TABAN
-
-
 def poz_svg(ad: str) -> str:
-    d = yol(poz_uret(_taban(), **POZLAR[ad]))
-    return _svg(f'<path id="govde" d="{d}" fill="{RENK_GOVDE}"/>')
+    noktalar = poz(taban_noktalari(), **POZLAR[ad])
+    d = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in noktalar) + " Z"
+    tur = POZ_GOZ.get(ad.removesuffix("-b"), "normal")
+    renk = "#FF99A4" if ad == "hata" else RENK_GOVDE
+    return _svg(f'<path id="govde" d="{d}" fill="{renk}"/>\n  {VIZOR}\n  {goz(tur, 0)}\n  {goz(tur, 1)}')
 
 
 def gozler_svg() -> str:
-    parcalar = []
-    for ad, (boy, ek, aynali) in GOZLER.items():
-        for i, yon in ((0, "sol"), (1, "sag")):
-            e = ek * (1 if i else -1) if aynali else ek
-            parcalar.append(f'<g id="goz-{ad}-{yon}">{goz(i, boy, e)}</g>')
-    for ad, taraflar in ASIMETRIK.items():
-        for i, yon in ((0, "sol"), (1, "sag")):
-            boy, ek = taraflar[i]
-            parcalar.append(f'<g id="goz-{ad}-{yon}">{goz(i, boy, ek)}</g>')
-    for i, yon in ((0, "sol"), (1, "sag")):
-        parcalar.append(f'<g id="goz-gulen-{yon}">{gulen(i)}</g>')
-    return _svg("\n  ".join(parcalar))
+    katmanlar = [f'<g id="vizor">{VIZOR}</g>']
+    for ad in GOZLER:
+        for i, yon in enumerate(("sol", "sag")):
+            katmanlar.append(f'<g id="goz-{ad}-{yon}">{goz(ad, i)}</g>')
+    return _svg("\n  ".join(katmanlar))
 
 
 def main() -> int:
@@ -168,7 +85,6 @@ def main() -> int:
         (HEDEF / f"poz-{ad}.svg").write_text(poz_svg(ad), encoding="utf-8")
     (HEDEF / "gozler.svg").write_text(gozler_svg(), encoding="utf-8")
     print(f"{len(POZLAR)} poses + eyes -> {HEDEF}")
-    print("  poz:   " + ", ".join(POZLAR))
     return 0
 
 

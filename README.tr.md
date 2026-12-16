@@ -77,6 +77,10 @@ gerçek kuralını çiğnemek olurdu.
 
 ### Maskot ne yaptığını çizmiyor, yazıyor
 
+[Sekiz ifadeyi hareketli önizlemede görebilirsin.](varliklar/onizleme/ajan.gif)
+Yeni çizimde kulaklar gövdeyle esniyor, vizör bakışı izliyor.
+Eski ekran görüntülerinde önceki maskot görünebilir. O çizimin lisansı belirsiz.
+
 Maskotun elinde nesneler vardı: dizüstü, mercek, sayfa, sunucu. Her biri kol,
 el ve tutuş noktası hesaplayan bir kompozisyondu ve altı turda hiçbiri
 iyi olmadı — 78 piksellik bir sahnede bir kol iki piksel, bir kalem bir
@@ -912,10 +916,6 @@ Bir README'de en işe yarayan bölüm bu.
 - **Belgeler salt okunur.** Tabloya ve yazı belgesine bakabiliyorsun, hücre
   seçebiliyorsun, formül çubuğu gerçek içeriği gösteriyor — ama
   düzenleyemiyorsun. Düzenlemeyi şu an sadece ajan yapıyor.
-- **Maskotun silueti bize ait değil.** `varliklar/kaynak/bloub.svg`
-  Berkay'ın verdiği bir çizim ve lisansı belirsiz; pozların hepsi ondan
-  türüyor. Kendi siluetimizi çizmeyi denedim, karakteri tutmadı.
-  Yeniden kullanacak biri için bu bir engel.
 - **Denetim kaydı hiç budanmıyor.** `runs/` sonsuza kadar büyüyor ve
   kimse silmiyor. Tekrar tespiti son 14 güne bakıyor ama dosyalar
   duruyor.
@@ -1085,6 +1085,7 @@ scripts/
   pre-commit            commit anında sır taraması (sahnelenen fark)
   secret-patterns.sh    sır kalıpları — kanca ve CI aynı dosyayı okur
   svg_yap.py            maskotun pozlarını üretir
+  ajan_onizleme.py      Qt çiziminden hareketli yüz önizlemesi üretir
   svg_onizleme.py       üretilen SVG'lerin PNG önizlemesi + tabaka
   masa_dogrula.py       ajanın masasını gerçek pencerelerle ölçer
   tanitim.py            README'nin tanıtım karesi — ekran değil, widget
