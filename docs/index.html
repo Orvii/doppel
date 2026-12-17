@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Doppel — Computer use without screenshots</title>
+    <title>Doppel — Control Linux apps with text</title>
     <meta
       name="description"
-      content="Give AI agents text-based control of Linux apps. Explore the interactive demo, replay a workflow, and connect Doppel to an MCP client. Open source, built with Rust and Tauri."
+      content="Give AI agents text-based control of Linux apps without screenshots. Explore the interactive demo, replay a workflow, and connect Doppel to an MCP client. Open source, built with Rust and Tauri."
     />
     <link rel="canonical" href="https://orvii.github.io/doppel/" />
     <meta name="theme-color" content="#090b0b" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Doppel — Computer use without screenshots" />
+    <meta property="og:title" content="Doppel — Control Linux apps with text" />
     <meta
       property="og:description"
       content="Read controls as text, approve actions and replay verified workflows on Linux."
     />
     <meta property="og:url" content="https://orvii.github.io/doppel/" />
-    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png" />
-    <meta property="og:image:alt" content="Doppel — Computer use without screenshots" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=3" />
+    <meta property="og:image:alt" content="Doppel — Control Linux apps with text" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -30,8 +30,8 @@
       href="assets/fonts/inter-latin-wght-normal.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/site.css?v=2" />
-    <script src="assets/site.js?v=2" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=3" />
+    <script src="assets/site.js?v=3" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -92,17 +92,39 @@
         <rect x="8" y="8" width="13" height="13" rx="3" />
         <path d="M15 4.8A2 2 0 0 0 13 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
       </symbol>
-      <symbol id="tune" viewBox="0 0 24 24">
-        <path d="M3 7h4m5 0h9M3 17h9m5 0h4" />
-        <circle cx="9.5" cy="7" r="2.5" />
-        <circle cx="14.5" cy="17" r="2.5" />
-      </symbol>
+
       <symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7" /></symbol>
       <symbol id="cursor" viewBox="0 0 24 24">
         <path d="m4 3 16 12-8 .5-5.5 5Z" fill="currentColor" stroke="#101210" stroke-width="1.3" />
       </symbol>
       <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
       <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
+      <symbol id="window" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M2 9h20M6 6.5h.1" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 16v-5m0-3v.1" />
+      </symbol>
+      <symbol id="pad" viewBox="0 0 24 24">
+        <path
+          fill-rule="evenodd"
+          fill="currentColor"
+          stroke="none"
+          d="M4 5h16v2h2v4h2v9h-5v-2h-2v-2H7v2H5v2H0v-9h2V7h2zm1 3v2H3v2h2v2h2v-2h2v-2H7V8zm13 0v2h2V8zm-3 3v2h2v-2z"
+        />
+      </symbol>
+      <symbol id="read" viewBox="0 0 24 24">
+        <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 9h10M7 13h8m-8 4h4" />
+      </symbol>
+      <symbol id="approve" viewBox="0 0 24 24">
+        <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zm-4 9 3 3 5-6" />
+      </symbol>
+      <symbol id="repeat" viewBox="0 0 24 24">
+        <path d="M20 8a9 9 0 1 0 1 7M20 3v6h-6m-4 0 5 3-5 3z" />
+      </symbol>
     </svg>
     <a class="skip" href="#main" data-tr="İçeriğe geç">Skip to content</a>
     <header id="top">
@@ -111,9 +133,9 @@
           ><svg aria-hidden="true"><use href="#mark" /></svg>Doppel</a
         >
         <nav id="links" aria-label="Navigation">
-          <a href="#how" data-tr="Nasıl çalışır?">How it works</a>
+          <a href="#demo">Demo</a><a href="#how" data-tr="Nasıl çalışır?">How it works</a>
           <a href="#install" data-tr="Kurulum">Quickstart</a>
-          <a href="#faq" data-tr="SSS">FAQ</a>
+          <a href="#mcp">MCP</a><a href="#faq" data-tr="SSS">FAQ</a>
           <a data-doc href="https://github.com/Orvii/doppel#readme"
             ><span data-tr="Belgeler">Docs</span><svg aria-hidden="true"><use href="#out" /></svg
           ></a>
@@ -123,7 +145,10 @@
             <svg aria-hidden="true"><use href="#globe" /></svg><span>TR</span>
           </button>
           <a class="gh" href="https://github.com/Orvii/doppel"
-            ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg class="out">
+            ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg
+              aria-hidden="true"
+              class="out"
+            >
               <use href="#out" /></svg
           ></a>
           <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links">
@@ -134,187 +159,201 @@
     </header>
     <main id="main">
       <section class="hero">
-        <div class="scenery" aria-hidden="true"><canvas id="terrain"></canvas></div>
-        <div class="headline">
-          <div class="badge">
-            <i></i><span data-tr="Açık kaynak">Open source</span><b></b> Linux
-            <span class="sep">/</span> MCP
-          </div>
-          <h1>
-            <span data-tr="Ekran görüntüsü">Computer use</span><br /><span data-tr="olmadan"
-              >without</span
-            >
-            <em data-tr="kontrol.">screenshots.</em>
-          </h1>
-          <p
-            data-tr="Doppel ile yapay zekâ ajanları Linux uygulamalarını metinle yönetir. Bir iş akışını kaydet, yeni değerlerle tekrarla."
-          >
-            Doppel gives AI agents text-based control of Linux apps. Record a workflow once and replay it
-            with new values.
-          </p>
-          <div class="cta">
-            <a class="btn primary" href="#install"
-              ><span data-tr="Başla">Get started</span><svg aria-hidden="true"><use href="#arrow" /></svg
-            ></a>
-            <a class="btn secondary" href="#demo" id="play"
-              ><svg aria-hidden="true"><use href="#play-icon" /></svg
-              ><span data-tr="Demoyu çalıştır">Run demo</span></a
-            >
-          </div>
-        </div>
-        <div id="demo" class="preview">
-          <div class="window">
-            <div class="chrome">
-              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="window-title">
-                <svg aria-hidden="true"><use href="#mark" /></svg>Doppel <span>/</span>
-                <span data-tr="Etkileşimli demo">Interactive demo</span>
-              </div>
-              <div class="controls">
-                <button id="reset" title="Reset" data-title-tr="Sıfırla" aria-label="Reset">
-                  <svg aria-hidden="true"><use href="#reset-icon" /></svg>
-                </button>
-                <button
-                  id="expand-demo"
-                  title="Expand demo"
-                  data-title-tr="Demoyu genişlet"
-                  aria-label="Expand demo"
-                  aria-pressed="false"
-                >
-                  <svg aria-hidden="true"><use href="#expand" /></svg>
-                </button>
-              </div>
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <div class="eyebrow">
+              <i></i><span data-tr="Açık kaynak">Open source</span><b>/</b> Linux <b>/</b> MCP
             </div>
-            <div class="panels">
-              <form class="form" id="workflow">
-                <h2>
-                  <svg aria-hidden="true"><use href="#tune" /></svg
-                  ><span data-tr="Tercihler">Preferences</span>
-                </h2>
-                <label for="name" data-tr="Ad">Name</label>
-                <div class="name-box">
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    autocomplete="off"
-                    maxlength="24"
-                    value="Orvii"
-                    required
-                    pattern=".*\S.*"
-                  />
-                  <div id="pointer" aria-hidden="true">
-                    <svg aria-hidden="true"><use href="#cursor" /></svg><b>Doppel</b>
-                  </div>
-                </div>
-                <fieldset>
-                  <legend data-tr="Renk">Color</legend>
-                  <div class="options">
-                    <label
-                      ><input type="radio" name="color" value="Blue" /><span
-                        ><i></i><span data-tr="Mavi">Blue</span
-                        ><svg aria-hidden="true"><use href="#check" /></svg></span
-                    ></label>
-                    <label
-                      ><input type="radio" name="color" value="Green" checked /><span
-                        ><i></i><span data-tr="Yeşil">Green</span
-                        ><svg aria-hidden="true"><use href="#check" /></svg></span
-                    ></label>
-                  </div>
-                </fieldset>
-                <button type="submit" id="run" class="btn">
-                  <svg aria-hidden="true"><use href="#play-icon" /></svg
-                  ><span data-tr="Akışı çalıştır">Run workflow</span>
-                </button>
-              </form>
-              <div class="trace">
-                <div class="trace-head">
-                  <h2>
-                    <svg aria-hidden="true"><use href="#term" /></svg
-                    ><span data-tr="Ajan adımları">Agent activity</span>
-                  </h2>
-                  <span class="flag"><i></i><span id="phase" data-tr="Önizleme">Preview</span></span>
-                </div>
-                <ol>
-                  <li><i></i><span data-tr="Pencereyi oku">Read window</span><code>AT-SPI</code></li>
-                  <li><i></i><span data-tr="Adı yaz">Type name</span><code id="arg">"Orvii"</code></li>
-                  <li>
-                    <i></i><span data-tr="Renk seç">Select color</span><code id="choice">Green</code>
-                  </li>
-                  <li>
-                    <i></i><span data-tr="Kaydet ve doğrula">Save and verify</span
-                    ><code id="saved">Save</code>
-                  </li>
-                </ol>
-                <div class="metrics">
-                  <span><b>0</b> <span data-tr="ekran görüntüsü">screenshots</span></span
-                  ><span><b>0</b> <span data-tr="model çağrısı">model calls</span></span>
-                </div>
-              </div>
+            <h1>
+              <span data-tr="Uygulamaları">Control apps</span><br /><em data-tr="metinle yönet."
+                >with text.</em
+              ><i aria-hidden="true"></i>
+            </h1>
+            <p
+              data-tr="Doppel, Linux penceresindeki alanları ve düğmeleri metin olarak sunar. Böylece yalnızca metin okuyabilen bir yapay zekâ bile form doldurup kaydedebilir."
+            >
+              Doppel turns Linux windows into text your AI agent can read. Your agent can fill forms,
+              click buttons and repeat tasks without screenshots.
+            </p>
+            <div class="cta">
+              <a class="btn primary" href="#install"
+                ><span data-tr="Hemen başla">Get started</span
+                ><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a class="btn" href="#demo" id="play"
+                ><svg aria-hidden="true"><use href="#play-icon" /></svg
+                ><span data-tr="Demoyu çalıştır">Run demo</span></a
+              >
             </div>
           </div>
-          <p
-            id="result"
-            aria-live="polite"
-            data-tr="Tarayıcı simülasyonu. Adı değiştirip akışı çalıştır. Masaüstüne erişilmez."
-          >
-            Browser simulation. Edit the name and run the workflow. No desktop access.
-          </p>
+          <div class="machine" aria-hidden="true">
+            <div class="stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <img src="assets/doppel-crt.webp" width="1536" height="1024" alt="" fetchpriority="high" />
+          </div>
         </div>
       </section>
-
+      <section class="wrap" id="demo" aria-labelledby="demo-title">
+        <div class="deck">
+          <div class="demo-bar">
+            <h2 id="demo-title">
+              <svg aria-hidden="true"><use href="#pad" /></svg
+              ><span data-tr="Etkileşimli demo">Interactive demo</span>
+            </h2>
+            <div class="tools">
+              <span class="local" data-tr="Tarayıcı simülasyonu">Browser simulation</span>
+              <button id="reset" title="Reset" data-title-tr="Sıfırla" aria-label="Reset">
+                <svg aria-hidden="true"><use href="#reset-icon" /></svg>
+              </button>
+              <button
+                id="expand-demo"
+                title="Expand demo"
+                data-title-tr="Demoyu genişlet"
+                aria-label="Expand demo"
+                aria-pressed="false"
+              >
+                <svg aria-hidden="true"><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <form id="workflow">
+            <svg class="prompt" aria-hidden="true"><use href="#term" /></svg>
+            <label for="name" data-tr="Ad">Name</label>
+            <input
+              id="name"
+              maxlength="20"
+              value="Orvii"
+              pattern=".*\S.*"
+              required
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <label for="color" data-tr="Renk">Color</label>
+            <div class="select">
+              <select id="color" name="color">
+                <option value="Green" data-tr="Yeşil">Green</option>
+                <option value="Blue" data-tr="Mavi">Blue</option></select
+              ><svg aria-hidden="true"><use href="#down" /></svg>
+            </div>
+            <button type="submit" id="run" class="btn primary">
+              <svg aria-hidden="true"><use href="#play-icon" /></svg><span data-tr="Çalıştır">Run</span>
+            </button>
+          </form>
+          <div class="stage">
+            <div class="view">
+              <h3>
+                <svg aria-hidden="true"><use href="#window" /></svg
+                ><span data-tr="Senin gördüğün">What you see</span>
+              </h3>
+              <div class="mock">
+                <div class="titlebar"><i></i><span data-tr="Tercihler">Preferences</span></div>
+                <div class="fields">
+                  <div class="pair" data-target="0">
+                    <span data-tr="Ad">Name</span><span id="typed"></span>
+                  </div>
+                  <div class="pair">
+                    <span data-tr="Renk">Color</span
+                    ><span class="options"
+                      ><span data-target="1" data-tr="Mavi">Blue</span
+                      ><span data-target="2" data-tr="Yeşil">Green</span></span
+                    >
+                  </div>
+                  <div class="save-row">
+                    <span data-target="4" id="status"></span
+                    ><span data-target="3" data-tr="Kaydet">Save</span>
+                  </div>
+                </div>
+                <div id="pointer" aria-hidden="true">
+                  <svg><use href="#cursor" /></svg><b>Doppel</b>
+                </div>
+              </div>
+            </div>
+            <div class="bridge" aria-hidden="true">
+              <span></span><svg><use href="#mark" /></svg><span></span>
+            </div>
+            <div class="view">
+              <h3>
+                <svg aria-hidden="true"><use href="#term" /></svg
+                ><span data-tr="Ajanın okuduğu">What the agent reads</span>
+              </h3>
+              <div class="tree">
+                <div class="tree-head">
+                  <span data-tr="Pencere">Window</span><b data-tr="Tercihler">Preferences</b>
+                </div>
+                <div data-target="0"><b>[0]</b> entry <span id="arg"></span></div>
+                <div data-target="1"><b>[1]</b> item <span data-tr="Mavi">Blue</span></div>
+                <div data-target="2"><b>[2]</b> item <span data-tr="Yeşil">Green</span></div>
+                <div data-target="3"><b>[3]</b> button <span data-tr="Kaydet">Save</span></div>
+                <div data-target="4"><b>[4]</b> status <span id="evidence"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="readout">
+            <span id="phase"></span>
+            <p id="result" role="status"></p>
+            <button type="button" id="again" hidden>
+              <svg aria-hidden="true"><use href="#repeat" /></svg><span></span>
+            </button>
+          </div>
+        </div>
+        <div class="note">
+          <svg aria-hidden="true"><use href="#info" /></svg
+          ><span data-tr="Demo yalnızca bu sekmede çalışır. Masaüstüne erişmez ve model çağrısı yapmaz."
+            >The demo runs in this tab. It never accesses your desktop or calls a model.</span
+          >
+        </div>
+      </section>
       <section id="how" class="section wrap">
         <p class="kicker" data-tr="Nasıl çalışır?">How it works</p>
-        <h2 data-tr="Bir kez kaydet, tekrar kullan.">From a window to a workflow.</h2>
+        <h2 data-tr="Bir kez kaydet, yeni bir adla tekrarla.">Record once. Replay with a new name.</h2>
         <div class="mechanics">
           <div class="steps" role="group" aria-label="Workflow">
             <button aria-pressed="true" aria-controls="example" data-step="0">
-              <b>01</b
+              <svg aria-hidden="true"><use href="#read" /></svg
               ><span
-                ><strong data-tr="Kontrolleri oku">Read the controls</strong
+                ><strong data-tr="Pencereyi metin olarak oku">Read a window as text</strong
                 ><span
-                  data-tr="Doppel, Linux erişilebilirlik ağacından alanları ve düğmeleri okur. Ajan her hedefi bir numarayla seçer."
-                  >Doppel reads fields and buttons from the Linux accessibility tree. The agent gets a
-                  number for each available control.</span
+                  data-tr="Bir Linux penceresi seç. Doppel, AT-SPI üzerinden erişebildiği alanları ve düğmeleri numaralandırır. Böylece sadece metin okuyan bir model bile nereye yazacağını bilir."
+                  >Pick a Linux window. Doppel numbers the fields and buttons it can read through AT-SPI.
+                  Even a text-only model can tell which field to fill in.</span
                 ></span
               >
             </button>
             <button aria-pressed="false" aria-controls="example" data-step="1">
-              <b>02</b
+              <svg aria-hidden="true"><use href="#approve" /></svg
               ><span
-                ><strong data-tr="Her adımı onayla">Approve each action</strong
+                ><strong data-tr="Ajan önerir, sen onaylarsın">Review each action</strong
                 ><span
-                  data-tr="Ajan işlem önerir. Sen onayladıktan sonra Doppel aynı pencereyi tekrar kontrol eder ve hedef değiştiyse durur."
-                  >The agent proposes an action. After your approval, Doppel checks the window again and
-                  stops if the target changed.</span
+                  data-tr="Gerçek bir pencerenin metnini paylaşmadan önce Doppel senden izin ister. Ajan önce adını yazmayı, sonra rengi seçip kaydetmeyi önerir. Her işlemden önce onayın gerekir."
+                  >Doppel asks before sharing text from a real window. The agent proposes typing a name,
+                  selecting a color and saving. You approve each action before it runs.</span
                 ></span
               >
             </button>
             <button aria-pressed="false" aria-controls="example" data-step="2">
-              <b>03</b
+              <svg aria-hidden="true"><use href="#repeat" /></svg
               ><span
-                ><strong data-tr="Yeni değerle tekrarla">Replay with a new value</strong
+                ><strong data-tr="Adı değiştir, adımları kullan">Change the name, keep the steps</strong
                 ><span
-                  data-tr="Başlangıç durumu eşleşirse Doppel, planlayıcıyı çağırmadan kayıtlı adımları kullanır. Her adımın sonucunu kontrol eder."
-                  >When the starting state matches, Doppel reuses the saved steps without calling its
-                  planner. It checks the result after each action.</span
+                  data-tr="Başlangıç durumu eşleşirse Doppel, kayıtlı adımları yeni adla uygular. Planlayıcıyı tekrar çağırmaz. Her adımı doğrular ve sonuç beklenenden farklıysa durur."
+                  >When the starting state matches, Doppel reuses the recorded steps with the new name,
+                  skipping its planner. It verifies each step and stops if the result differs.</span
                 ></span
               >
             </button>
           </div>
-          <section class="terminal" id="example" aria-live="polite">
+          <div class="terminal" id="example" aria-live="polite">
             <div class="term-top">
-              <span id="tool-name">doppel_observe</span
-              ><svg aria-hidden="true"><use href="#term" /></svg>
+              <span id="tool-name">doppel_observe</span><span class="protocol">MCP</span>
             </div>
             <pre id="example-code"></pre>
-          </section>
+            <p id="explain"></p>
+          </div>
         </div>
       </section>
       <section class="section wrap start" id="install">
         <div>
-          <p class="kicker" data-tr="Kurulum">Quickstart</p>
-          <h2 data-tr="Linux’ta dene.">Run it on Linux.</h2>
+          <p class="kicker" data-tr="Rust · Tauri 2 · MCP">Rust · Tauri 2 · MCP</p>
+          <h2 data-tr="Linux’ta çalıştır.">Run Doppel on Linux.</h2>
           <p
             class="copy"
             data-tr="Rust ve Cargo’yu, ardından GTK 3 ve WebKitGTK 4.1 geliştirme paketlerini kur. Çevrimdışı demo için API anahtarı gerekmez."
@@ -344,6 +383,66 @@ cargo build --locked
 ./target/debug/doppel --demo</code></pre>
           <p class="instruction"></p>
         </div>
+      </section>
+      <section id="mcp" class="section wrap">
+        <p class="kicker">Model Context Protocol</p>
+        <h2 data-tr="Kendi ajanını bağla.">Connect your agent.</h2>
+        <p
+          class="lead"
+          data-tr="MCP, ajanın Doppel’e komut göndermesini sağlar. Kurulumdaki MCP komutunun çıktısını istemcine ekle. Önce yerleşik deneme formuyla başla."
+        >
+          MCP lets your agent call Doppel’s tools. Add the configuration from the MCP tab above to your
+          client. Start with the built-in demo form.
+        </p>
+        <div class="flow">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M11 1h2v4h6v2h2v3h2v7h-2v2h-2v2H5v-2H3v-2H1v-7h2V7h2V5h6zm-6 6v12h14V7zm2 3h3v4H7zm7 0h3v4h-3zm-5 6h6v1H9z"
+                fill-rule="evenodd"
+              />
+            </svg>
+            <strong data-tr="Yapay zekâ ajanı">Your AI agent</strong>
+            <p data-tr="İsteğini adımlara ayırır.">Plans the actions.</p>
+          </div>
+          <span aria-hidden="true">MCP</span>
+          <div>
+            <svg aria-hidden="true"><use href="#mark" /></svg><strong>Doppel</strong>
+            <p data-tr="Hedefleri ve sonucu doğrular.">Checks targets and results.</p>
+          </div>
+          <span aria-hidden="true">AT-SPI</span>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 2h20v2h2v14h-2v2H2v-2H0V4h2zm0 2v14h20V4zm2 2h16v10H4zm3 15h10v2H7z"
+                fill-rule="evenodd"
+              />
+            </svg>
+            <strong data-tr="Linux penceresi">Linux window</strong>
+            <p data-tr="Seçtiğin uygulamada işlem yapılır.">Acts in your chosen app.</p>
+          </div>
+        </div>
+        <div class="ask">
+          <div>
+            <h3 data-tr="Demo formunda ajanına şunu söyle">Try this prompt on the demo form</h3>
+            <p
+              id="sample"
+              data-tr="Doppel demo formunu oku. doppel_record ile Orvii yazma, Green seçme ve Save düğmesine basma adımlarını kaydet. Beklenen sonuç “Saved {value} Green”. Formu sıfırla ve yeniden oku. doppel_replay ile aynı akışı Berkay adıyla tekrarla."
+            >
+              Read the Doppel demo form. Use doppel_record to type Orvii, select Green and click Save.
+              Expect “Saved {value} Green”. Reset the form and read it again. Use doppel_replay with the
+              same template and Berkay as the new value.
+            </p>
+          </div>
+          <button id="copy-sample" class="btn" aria-live="polite">
+            <svg aria-hidden="true"><use href="#copy-icon" /></svg
+            ><span data-tr="Kopyala">Copy prompt</span>
+          </button>
+        </div>
+        <a class="text-link" id="config" href="#install"
+          ><span data-tr="MCP komutunu göster">Show MCP command</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
       </section>
       <section class="section wrap faq" id="faq">
         <div>

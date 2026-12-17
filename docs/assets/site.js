@@ -2,111 +2,6 @@
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
-
-// Dalgaları yalnızca sayfa açıldığında ve boyut değiştiğinde çiz.
-function terrain() {
-  const canvas = $("#terrain"),
-    w = canvas.clientWidth,
-    h = canvas.clientHeight;
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = w * scale;
-  canvas.height = h * scale;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  ctx.scale(scale, scale);
-  const mobile = w < 681;
-  let seed = 811;
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  function dot(x, y, r, a) {
-    ctx.fillStyle = "rgba(192,244,129," + a + ")";
-    ctx.fillRect(x, y, r, r);
-  }
-  const span = w / 2;
-  for (let i = 0; i < w * 1.55; i++) {
-    const x = random() * w,
-      y = random() * h * 0.9;
-    const alpha = Math.pow(Math.abs(x / span - 1), 1.1);
-    dot(x, y, 0.45 + random() * 1.15, random() * 0.42 * alpha);
-  }
-  function ridge(side) {
-    ctx.save();
-    if (side) {
-      ctx.translate(w, 0);
-      ctx.scale(-1, 1);
-    }
-    const height = mobile ? 0.5 : 1;
-    const base = mobile ? 0.395 : 0;
-    const f = (x, t) => {
-      const peak = Math.exp(-Math.pow((x - (side ? 0.18 : 0.13) - t * 0.22) / 0.245, 2));
-      const curve = side ? 0.44 : 0.45;
-      const crest = peak * (side ? 0.27 : 0.226) * (1 - t * 1.25);
-      const fold = Math.sin(3.9 * x + 3.2 * t + (side ? 1.1 : 0.35)) * 0.1;
-      return h * (base + height * (curve + 0.37 * t + x * 0.12 + fold - crest));
-    };
-    const edge = mobile ? 0.77 : 1;
-    const halo = ctx.createRadialGradient(
-      span * 0.1,
-      h * (mobile ? 0.72 : 0.53),
-      2,
-      span * 0.1,
-      h * (mobile ? 0.72 : 0.53),
-      span * 0.84,
-    );
-    halo.addColorStop(0, "#9aec2515");
-    halo.addColorStop(1, "#9aec2500");
-    ctx.fillStyle = halo;
-    ctx.fillRect(0, 0, span, h);
-    const density = mobile ? 62 : 116;
-    for (let j = 0; j < density; j++) {
-      const t = j / (density - 1);
-      const light =
-        0.24 + 0.75 * Math.exp(-Math.pow((t - 0.31) / 0.18, 2)) + 0.24 * Math.sin(t * 14 + 1);
-      const gradient = ctx.createLinearGradient(0, 0, span * edge, 0);
-      const intensity = (mobile ? 0.58 : 0.78) * light;
-      [
-        [0, 0.69],
-        [0.19, 0.98],
-        [0.38, 0.69],
-        [0.55, 0.3],
-        [0.82, 0.06],
-        [1, 0],
-      ].forEach(([offset, a]) =>
-        gradient.addColorStop(offset, "rgba(171,243,77," + a * intensity + ")"),
-      );
-      ctx.beginPath();
-      for (let x = 0; x <= span + 4; x += 3) ctx.lineTo(x, f(x / span, t));
-      ctx.lineWidth = j % 6 === 0 ? 0.95 : 0.55;
-      ctx.strokeStyle = gradient;
-      ctx.stroke();
-      for (let i = 0; i < 68; i++) {
-        const x = Math.pow(random(), 1.5);
-        const y = f(x, t) + (random() - 0.5) * random() * 32;
-        dot(x * span, y, random() * 1.5, 0.75 * light * Math.pow(1 - x, 2));
-      }
-    }
-    for (let j = 0; j < 6; j++) {
-      const x = [0.049, 0.14, 0.22, 0.35, 0.115, 0.47][j] * span;
-      const y = f(x / span, [0.25, 0.31, 0.02, 0.14, 0.55, 0.23][j]);
-      ctx.beginPath();
-      ctx.arc(x, y, j % 3 === 0 ? 2.8 : 1.8, 0, Math.PI * 2);
-      ctx.shadowColor = "#adff32";
-      ctx.shadowBlur = 12;
-      ctx.fillStyle = "#d2ff94";
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-    ctx.restore();
-  }
-  ridge(0);
-  ridge(1);
-}
-terrain();
-let delay;
-window.addEventListener("resize", () => {
-  clearTimeout(delay);
-  delay = setTimeout(terrain, 120);
-});
-
 let tr = false;
 const t = (english, turkish) => (tr ? turkish : english);
 const original = new Map(all("[data-tr]").map((node) => [node, node.textContent]));
@@ -121,8 +16,7 @@ let step = 0,
   command = 0,
   playing = false,
   runId = 0,
-  finished = null,
-  copyTimer;
+  finished = null;
 const build = $("#commands code").textContent;
 const commands = [build, "./target/debug/doppel", "./target/debug/doppel --mcp-config"];
 const labels = ["doppel_observe", "doppel_record", "doppel_replay"];
@@ -136,14 +30,27 @@ function showStep(index) {
   all("[data-step]").forEach((el, i) => el.setAttribute("aria-pressed", i === step));
   $("#tool-name").textContent = labels[step];
   $("#example-code").innerHTML = examples[step];
+  $("#explain").textContent = [
+    t(
+      "The name field is target 0. The Save button is target 3.",
+      "Ad alanının numarası 0, Kaydet düğmesinin numarası 3.",
+    ),
+    t(
+      "Doppel records these three actions only after checking the final status.",
+      "Doppel bu üç adımı kaydetmeden önce son durumu doğrular.",
+    ),
+    t(
+      "The same steps saved Berkay in place of Orvii. The zero counts refer to Doppel’s planner and screenshots.",
+      "Aynı adımlarla Orvii yerine Berkay kaydedildi. Doppel planlayıcıyı çağırmadı ve ekran görüntüsü almadı.",
+    ),
+  ][step];
 }
 function showCommand(index) {
   command = index;
-  clearTimeout(copyTimer);
+
   all("[data-cmd]").forEach((el, i) => el.setAttribute("aria-pressed", i === index));
   $("#commands code").textContent = commands[index];
-  $("#copy span").textContent = t("Copy", "Kopyala");
-  $("#copy use").setAttribute("href", "#copy-icon");
+  restoreCommand();
   $(".instruction").textContent = [
     t(
       "Look for “stored” on the first run and “hit” on replay.",
@@ -161,130 +68,200 @@ function showCommand(index) {
 }
 all("[data-step]").forEach((el, i) => (el.onclick = () => showStep(i)));
 all("[data-cmd]").forEach((el, i) => (el.onclick = () => showCommand(i)));
-$("#copy").onclick = async () => {
-  const index = command;
-  try {
-    await navigator.clipboard.writeText(commands[index]);
-    if (index !== command) return;
-    $("#copy span").textContent = t("Copied", "Kopyalandı");
-    $("#copy use").setAttribute("href", "#check");
-  } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren($("#commands code"));
-    $("#copy span").textContent = t("Selected", "Seçildi");
+function setupCopy(button, content) {
+  let timer;
+  const label = button.querySelector("span");
+  const icon = button.querySelector("use");
+  function restore() {
+    clearTimeout(timer);
+    label.textContent = tr ? label.dataset.tr : original.get(label);
+    icon.setAttribute("href", "#copy-icon");
   }
-  clearTimeout(copyTimer);
-  copyTimer = setTimeout(() => showCommand(command), 2300);
-};
+  button.onclick = async () => {
+    const value = content.textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (content.textContent !== value) return;
+      label.textContent = t("Copied", "Kopyalandı");
+      icon.setAttribute("href", "#check");
+    } catch {
+      window.getSelection().selectAllChildren(content);
+      label.textContent = t("Selected", "Seçildi");
+    }
+    clearTimeout(timer);
+    timer = setTimeout(restore, 2200);
+  };
+  return restore;
+}
+const restoreCommand = setupCopy($("#copy"), $("#commands code"));
+const restoreSample = setupCopy($("#copy-sample"), $("#sample"));
+$("#config").onclick = () => showCommand(2);
 const color = () => form.elements.color.value;
 const colorLabel = () => (color() === "Green" ? t("Green", "Yeşil") : t("Blue", "Mavi"));
+const mock = $(".mock");
+const recordedSteps = () => recorded.get(color());
+const field = (id) => mock.querySelector('[data-target="' + id + '"]');
+const output = { text: "", selected: null, saved: false };
+let current = 0;
+
+function highlight(id) {
+  current = id;
+  all("[data-target]").forEach((el) => el.classList.toggle("active", Number(el.dataset.target) === id));
+  const dest = field(id).getBoundingClientRect(),
+    box = mock.getBoundingClientRect();
+  const x = Math.min(box.width - 78, dest.x - box.x + dest.width * (id === 0 ? 0.72 : 0.62));
+  const y = Math.min(box.height - 52, dest.y - box.y + dest.height * 0.46);
+  $("#pointer").style.transform = "translate(" + x + "px," + y + "px)";
+}
+new ResizeObserver(() => highlight(current)).observe(mock);
+all("[data-target]").forEach((el) => {
+  el.onpointerenter = () => {
+    if (!playing) highlight(Number(el.dataset.target));
+  };
+});
+
+function renderWindow() {
+  $("#typed").textContent = output.text;
+  $("#arg").textContent = t("Name", "Ad") + ' "' + output.text + '"';
+  for (const i of [1, 2]) {
+    const selected = output.selected === i;
+    field(i).classList.toggle("chosen", selected);
+    $('.tree [data-target="' + i + '"] span').textContent =
+      (i === 1 ? t("Blue", "Mavi") : t("Green", "Yeşil")) + (selected ? " ✓" : "");
+  }
+  const status = output.saved
+    ? t("Saved ", "Kaydedildi · ") + output.text + " · " + colorLabel()
+    : t("Ready", "Hazır");
+  $("#status").textContent = status;
+  $("#evidence").textContent = status;
+}
+
+const nextName = () => (nameInput.value.trim() === "Berkay" ? "Orvii" : "Berkay");
+$("#again").onclick = () => {
+  nameInput.value = nextName();
+  run();
+};
 function showDemo() {
-  const value = (playing ? nameInput.dataset.request : nameInput.value).trim();
-  $("#arg").textContent = '"' + value + '"';
-  $("#choice").textContent = colorLabel();
-  $("#saved").textContent = finished ? t("Verified", "Doğrulandı") : t("Save", "Kaydet");
+  $("#again").hidden = !finished;
+  $("#again span").textContent = t("Try " + nextName(), nextName() + " ile dene");
+  const hit = recordedSteps();
+  const name = nameInput.value.trim();
   $("#phase").textContent = playing
     ? t("Running", "Çalışıyor")
     : finished
       ? finished.hit
-        ? t("Cache hit", "Eşleşti")
-        : t("Stored", "Kaydedildi")
+        ? t("Replayed", "Tekrarlandı")
+        : t("Recorded", "Kaydedildi")
       : t("Preview", "Önizleme");
   $("#run span").textContent = playing
     ? t("Running…", "Çalışıyor…")
-    : recorded.has(color())
-      ? t("Replay workflow", "Akışı tekrarla")
-      : t("Run workflow", "Akışı çalıştır");
-  if (finished) {
-    result.textContent =
-      t("Saved ", "Kaydedildi · ") +
-      value +
-      " · " +
-      colorLabel() +
-      " — " +
-      (finished.hit
-        ? t("Replayed from memory in this tab.", "Bu sekmedeki kayıt kullanıldı.")
-        : t("Change the name to try a cached replay.", "Önbellekten tekrarlamak için adı değiştir."));
-  } else
-    result.textContent = playing
-      ? t("Simulating three actions in this tab…", "Bu sekmede üç adım canlandırılıyor…")
-      : tr
-        ? result.dataset.tr
-        : original.get(result);
+    : hit
+      ? t("Replay", "Tekrarla")
+      : t("Run", "Çalıştır");
+  result.textContent = playing
+    ? [
+        t(
+          "Reading the numbered controls in Preferences.",
+          "Tercihler penceresindeki numaralı alanlar okunuyor.",
+        ),
+        t("Typing the name in field [0].", "Ad [0] numaralı alana yazılıyor."),
+        t("Selecting ", "Renk seçiliyor · ") +
+          colorLabel() +
+          " [" +
+          (color() === "Green" ? 2 : 1) +
+          "].",
+        t(
+          "Clicking Save [3] and checking the status [4].",
+          "Kaydet düğmesine [3] basılıyor ve sonuç [4] doğrulanıyor.",
+        ),
+      ][Number(demo.dataset.active)]
+    : finished
+      ? finished.hit
+        ? t(
+            "Saved " + name + " in " + colorLabel() + " using the same three steps. No new plan needed.",
+            name +
+              " · " +
+              colorLabel() +
+              " kaydedildi. Aynı üç adım yeni bir plan oluşturmadan uygulandı.",
+          )
+        : t(
+            "Three steps recorded. Change the name and replay to reuse them.",
+            "Üç adım kaydedildi. Aynı adımları kullanmak için adı değiştirip Tekrarla’ya bas.",
+          )
+      : hit
+        ? t(
+            "This color has a saved workflow. Replay it with a new name.",
+            "Bu renk için kayıtlı bir akış var. Yeni bir adla tekrarlayabilirsin.",
+          )
+        : t(
+            "Choose a name and color, then run the task. The numbers connect each control to the text your agent reads.",
+            "Ad ve renk seçip çalıştır. Her numara, penceredeki bir öğeyi ajanın okuduğu metinle eşleştirir.",
+          );
+  renderWindow();
 }
-function clearDemo() {
+
+function prepare() {
   runId++;
-  delete nameInput.dataset.request;
   playing = false;
   finished = null;
   demo.classList.remove("running", "done");
   delete demo.dataset.active;
-  form.querySelectorAll("input,button").forEach((el) => (el.disabled = false));
-  $("#pointer").style.transform = "";
-  all(".trace li").forEach((node) => (node.className = ""));
+  form.querySelectorAll("input,select,button").forEach((el) => (el.disabled = false));
+  output.text = nameInput.value.trim();
+  output.selected = color() === "Green" ? 2 : 1;
+  output.saved = false;
+  highlight(0);
   showDemo();
 }
-form.addEventListener("input", clearDemo);
+form.addEventListener("input", prepare);
 $("#reset").onclick = () => {
   form.reset();
   recorded.clear();
-  clearDemo();
+  prepare();
 };
-function movePointer(target) {
-  const box = $(".name-box").getBoundingClientRect(),
-    dest = target.getBoundingClientRect();
-  if (!motion.matches)
-    $("#pointer").style.transform =
-      "translate(" +
-      (dest.left + dest.width * 0.64 - box.left - box.width * 0.55) +
-      "px," +
-      (dest.top + dest.height * 0.53 - box.top - box.height * 0.53) +
-      "px)";
-}
+
 async function run() {
   if (playing || !form.reportValidity()) return;
-  clearDemo();
+  prepare();
   const id = runId;
-  const selected = color(),
-    hit = recorded.has(selected);
-  const targets = recorded.get(selected) ?? [
-    ".form h2",
-    "#name",
-    'input[value="' + selected + '"] + span',
-    "#run",
-  ];
-  nameInput.dataset.request = nameInput.value;
+  const hit = !!recordedSteps();
+  const targets = recordedSteps() ?? [0, color() === "Green" ? 2 : 1, 3];
+  const name = nameInput.value.trim();
   playing = true;
-  form.querySelectorAll("input,button").forEach((el) => (el.disabled = true));
+  form.querySelectorAll("input,select,button").forEach((el) => (el.disabled = true));
   demo.classList.add("running");
-  showDemo();
-  const trace = all(".trace li");
-  const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const duration = motion.matches ? 80 : hit ? 490 : 780;
-  if (!motion.matches) nameInput.value = "";
-  for (let i = 0; i < trace.length; i++) {
+  output.text = "";
+  output.selected = null;
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const duration = motion.matches ? 90 : hit ? 610 : 970;
+  for (const [i, target] of [0, ...targets].entries()) {
     if (id !== runId) return;
     demo.dataset.active = i;
-    movePointer($(targets[i]));
-    trace.forEach((node, n) => (node.className = n === i ? "current" : n < i ? "past" : "future"));
-    if (targets[i] === "#name" && !motion.matches) {
-      const letters = Array.from(nameInput.dataset.request);
+    highlight(target);
+    showDemo();
+    if (i === 1 && !motion.matches) {
+      const letters = Array.from(name);
       for (const letter of letters) {
-        await pause(duration / letters.length);
+        await wait(duration / letters.length);
         if (id !== runId) return;
-        nameInput.value += letter;
+        output.text += letter;
+        renderWindow();
       }
     } else {
-      await pause(duration);
+      await wait(duration);
+      if (id !== runId) return;
+      if (i === 1) output.text = name;
+      if (i === 2) output.selected = target;
+      if (i === 3) output.saved = true;
     }
   }
-  if (id !== runId) return;
-  nameInput.value = nameInput.dataset.request;
-  recorded.set(selected, targets);
-  clearDemo();
+  recorded.set(color(), targets);
+  playing = false;
   finished = { hit };
+  demo.classList.remove("running");
   demo.classList.add("done");
-  trace.forEach((node) => (node.className = "past"));
+  form.querySelectorAll("input,select,button").forEach((el) => (el.disabled = false));
+  highlight(4);
   showDemo();
 }
 form.onsubmit = (e) => {
@@ -316,8 +293,8 @@ function language(turkish) {
   tr = turkish;
   document.documentElement.lang = tr ? "tr" : "en";
   document.title = t(
-    "Doppel — Computer use without screenshots",
-    "Doppel — Ekran görüntüsü olmadan bilgisayar kontrolü",
+    "Doppel — Control Linux apps with text",
+    "Doppel — Linux uygulamalarını metinle yönet",
   );
   original.forEach((text, el) => (el.textContent = tr ? el.dataset.tr : text));
   $("#lang span").textContent = t("TR", "EN");
@@ -330,6 +307,7 @@ function language(turkish) {
     (el) => (el.href = "https://github.com/Orvii/doppel" + t("#readme", "/blob/master/README.tr.md")),
   );
   updateTitles();
+  restoreSample();
   showStep(step);
   showCommand(command);
   showDemo();
@@ -366,3 +344,4 @@ try {
 } catch {}
 if (["tr", "en"].includes(requested)) preference = requested;
 language(preference ? preference === "tr" : navigator.language.toLowerCase().startsWith("tr"));
+prepare();
