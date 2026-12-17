@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-tr="Doppel — Linux uygulamalarını metinle yönet">
-      Doppel — Control Linux apps with text
+    <title data-tr="Doppel — Linux’u sohbetle yönet">
+      Doppel — Control Linux apps through chat
     </title>
     <meta
       name="description"
-      content="Let AI agents fill forms, click buttons and replay actions without screenshots. Open source, built for Linux with Rust, Tauri and MCP."
+      content="Ask Doppel to open a Linux app, read its controls and carry out tasks with your approval. Open source, built with Rust, Tauri and MCP."
     />
     <link rel="canonical" href="https://orvii.github.io/doppel/" />
     <meta name="theme-color" content="#0b0a14" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Doppel — Control Linux apps with text" />
+    <meta property="og:title" content="Doppel — Control Linux apps through chat" />
     <meta
       property="og:description"
-      content="Let AI agents fill forms, click buttons and replay actions without screenshots. Open source, built for Linux with Rust, Tauri and MCP."
+      content="Ask Doppel to open a Linux app, read its controls and carry out tasks with your approval. Open source, built with Rust, Tauri and MCP."
     />
     <meta property="og:url" content="https://orvii.github.io/doppel/" />
     <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
-    <meta property="og:image:alt" content="Doppel — Control Linux apps with text" />
+    <meta property="og:image:alt" content="Doppel — Control Linux apps through chat" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -32,11 +32,13 @@
       href="assets/fonts/inter-latin-wght-normal.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <link rel="stylesheet" href="assets/site.css?v=5" />
+    <link rel="stylesheet" href="assets/home.css" />
     <script src="assets/shell.js?v=4" defer></script>
     <script src="assets/pixels.js?v=4" defer></script>
-    <script src="assets/site.js?v=4" defer></script>
+    <script src="assets/site.js?v=5" defer></script>
 
+    <script src="assets/home.js" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -47,7 +49,7 @@
         "url": "https://orvii.github.io/doppel/",
         "license": "https://github.com/Orvii/doppel/blob/master/LICENSE",
         "codeRepository": "https://github.com/Orvii/doppel",
-        "description": "A Rust and Tauri desktop app and MCP server for text-based control of an accessible Linux window.",
+        "description": "A Linux desktop agent and MCP server for controlling applications through chat.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     </script>
@@ -63,17 +65,12 @@
               <i></i><span data-tr="Açık kaynak">Open source</span><b>/</b> Linux <b>/</b> MCP
             </div>
             <h1>
-              <span data-tr="Uygulamaları">Control apps</span><br /><em data-tr="metinle yönet."
-                >with text.</em
-              ><i aria-hidden="true"></i>
+              <span data-tr="Linux’u">Control Linux</span><br />
+              <em data-tr="sohbetle yönet.">through chat.</em><i aria-hidden="true"></i>
             </h1>
-            <p
-              data-tr="Doppel, Linux penceresindeki alanları ve düğmeleri metin olarak sunar. Böylece yalnızca metin okuyabilen bir yapay zekâ bile form doldurup kaydedebilir."
-            >
-              Doppel turns Linux windows into text your AI agent can read. Your agent can fill forms,
-              click buttons and repeat tasks without screenshots.
+            <p data-tr="Ne istediğini yaz. Doppel uygulamayı bulur, pencereyi okur ve onayınla adım adım ilerler.">
+              Tell Doppel what you need. It finds the app, reads the window and asks before acting.
             </p>
-
             <div class="cta">
               <a class="btn primary" href="demo.html?run=1" id="play"
                 ><svg aria-hidden="true"><use href="#play-icon" /></svg
@@ -93,58 +90,73 @@
         </div>
         <div class="horizon" aria-hidden="true"><div></div></div>
       </section>
+      <section class="wrap examples" aria-labelledby="example-heading">
+        <div class="example-head">
+          <h2 id="example-heading"><svg aria-hidden="true"><use href="#term"/></svg>
+            <span data-tr="Örnek görevler">Example tasks</span>
+          </h2>
+          <div class="example-choices" role="group" aria-labelledby="example-heading">
+            <button aria-pressed="true" data-tr="Hesapla">Calculate</button>
+            <button aria-pressed="false" data-tr="Not al">Take a note</button>
+            <button aria-pressed="false" data-tr="Form doldur">Fill a form</button>
+          </div>
+        </div>
+        <div class="example-body" aria-live="polite">
+          <div class="request">
+            <img src="assets/agents/poz-bosta.svg" alt="" width="46" height="46"/>
+            <p></p>
+            <div class="task-steps"></div>
+          </div>
+          <div class="mini-app">
+            <div class="mini-title"><i></i><span></span></div>
+            <div class="mini-result"></div>
+          </div>
+        </div>
+      </section>
       <section class="wrap tour" aria-label="Doppel">
-        <a href="how.html"
-          ><div class="art" data-art="read"></div>
-          <h2 data-tr="Ekranı metinle oku">Read the window</h2>
-          <p
-            data-tr="Doppel, penceredeki erişilebilir alanları ve düğmeleri numaralandırır. Ajanın bir görsel modele ihtiyaç duymaz."
-          >
-            Doppel gives each accessible field and button a number your agent can use without a vision
-            model.
+        <a href="how.html">
+          <div class="art" data-art="read"></div>
+          <h2 data-tr="Pencereyi oku">Read the window</h2>
+          <p data-tr="Doppel düğmeleri ve alanları metin olarak okur. Gerektiğinde izin vererek pencere görüntüsünü de paylaşabilirsin.">
+            Doppel reads buttons and fields as text. You can also share a window image when the agent needs it.
           </p>
-          <span data-tr="Nasıl çalışır?">How it works</span
-          ><svg aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
-        <a href="demo.html"
-          ><div class="art" data-art="act"></div>
-          <h2 data-tr="Adımları izle">Follow the actions</h2>
-          <p
-            data-tr="Ajanın formu doldurmasını, renk seçmesini ve sonucu doğrulamasını tarayıcıda adım adım izle."
-          >
-            Watch an agent fill a form, choose a color and check the result in a browser simulation.
+          <span data-tr="Nasıl çalışır?">How it works</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="demo.html">
+          <div class="art" data-art="act"></div>
+          <h2 data-tr="Adımları onayla">Approve each step</h2>
+          <p data-tr="Nereye tıklanacağını ve ne yazılacağını gör. İşlemi onayla veya görevi durdur.">
+            See where Doppel will click and what it will type. Approve the action or stop the task.
           </p>
-          <span data-tr="Demoyu dene">Try the demo</span
-          ><svg aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
-        <a href="animations.html?scene=action-cache"
-          ><div class="art" data-art="replay"></div>
-          <h2 data-tr="Kaydet ve tekrarla">Record and replay</h2>
-          <p
-            data-tr="Başlangıç koşulları eşleştiğinde aynı işlemleri yeni bir değerle tekrarla. Doppel yeniden plan yapmadan her adımı kontrol eder."
-          >
-            When the starting state matches, reuse the steps with a new value. Doppel verifies each
-            action without replanning.
+          <span data-tr="Demoyu dene">Try the demo</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="animations.html?scene=action-cache">
+          <div class="art" data-art="replay"></div>
+          <h2 data-tr="Akışı tekrarla">Replay a workflow</h2>
+          <p data-tr="Pencere durumu eşleştiğinde kayıtlı adımları yeni bir değerle, modeli tekrar çağırmadan çalıştır.">
+            When the window matches, run the saved steps with a new value without another model call.
           </p>
-          <span data-tr="Tekrarı izle">Watch replay</span
-          ><svg aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
+          <span data-tr="Tekrarı izle">Watch replay</span><svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
       </section>
       <section class="wrap home-cta">
-        <div class="figure" data-art="agent"></div>
-        <div>
+        <div class="connect-copy">
           <p class="kicker">Model Context Protocol</p>
           <h2 data-tr="Kendi ajanını bağla.">Bring your own agent.</h2>
-          <p
-            data-tr="MCP istemcinden Doppel’e istek gönder. Hangi pencereyi paylaşacağını ve hangi adımlara izin vereceğini sen seç."
-          >
-            Connect an MCP client to Doppel. Choose which window to share and approve each action
-            yourself.
+          <p data-tr="MCP istemcini Doppel’e bağla. Hangi pencereyi paylaşacağını ve hangi işlemlere izin vereceğini sen seç.">
+            Connect your MCP client to Doppel. Choose which window to share and which actions to allow.
           </p>
+          <a href="mcp.html" class="btn"><span data-tr="MCP rehberi">MCP guide</span>
+            <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <a href="mcp.html" class="btn"
-          ><span data-tr="MCP rehberi">MCP guide</span><svg aria-hidden="true"><use href="#arrow" /></svg
-        ></a>
+        <div class="connect-visual">
+          <div class="figure" data-art="agent"></div>
+          <ol>
+            <li><code>doppel_observe</code><span data-tr="Oku">Read</span></li>
+            <li><code>doppel_find</code><span data-tr="Bul">Find</span></li>
+            <li><code>doppel_act</code><span data-tr="Uygula">Act</span></li>
+          </ol>
+        </div>
       </section>
     </main>
     <footer></footer>

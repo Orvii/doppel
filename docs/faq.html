@@ -30,10 +30,10 @@
       href="assets/fonts/inter-latin-wght-normal.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <link rel="stylesheet" href="assets/site.css?v=5" />
     <script src="assets/shell.js?v=4" defer></script>
     <script src="assets/pixels.js?v=4" defer></script>
-    <script src="assets/site.js?v=4" defer></script>
+    <script src="assets/site.js?v=5" defer></script>
   </head>
   <body data-page="faq">
     <div id="shell"><a href="./">Doppel</a></div>
@@ -51,10 +51,11 @@
             Can I use a text-only model?
           </summary>
           <p
-            data-tr="Evet. Uygulamanın sunduğu erişilebilirlik bilgisi yeterliyse ajan numaralı hedeflerle çalışabilir. Görsel içine çizilen yazılar ve etiketsiz düğmeler erişilemeyebilir."
+            data-tr="Evet. Uygulamanın sunduğu erişilebilirlik bilgisi yeterliyse ajan numaralı hedeflerle ve klavyeyle çalışabilir. Görsel içine çizilen yazılar, tuvaller ve etiketsiz düğmeler için görüntü okuyabilen bir model ve Visual mode gerekir. Görüntü desteği olmayan bir modelle Visual mode'u kapat."
           >
-            Yes. When an app exposes enough accessibility information, the agent can work with numbered
-            targets. Text drawn inside images and unlabeled controls can be inaccessible.
+            Yes. When an app exposes enough accessibility information, the agent works with numbered
+            targets and the keyboard. Text drawn inside images, canvases and unlabeled controls need a
+            model that reads images and Visual mode. Turn Visual mode off with a text-only model.
           </p>
         </details>
         <details>
@@ -62,10 +63,13 @@
             Which apps can Doppel control?
           </summary>
           <p
-            data-tr="Doppel, AT-SPI desteği olan tek bir Linux penceresinde çalışır. Giriş alanlarına yazabilir, listeden öğe seçebilir ve düğmelere basabilir. Windows desteği bu sürümde yok."
+            data-tr="Doppel kurulu Linux uygulamalarını açabilir ve bir görev sırasında pencereler arasında geçebilir. AT-SPI desteği olan uygulamalarda alanlara yazar, öğe seçer, düğmelere basar ve değer ayarlar. WebKitGTK gibi AT-SPI ile düzenlenemeyen alanlara klavyeyle yazar. AT-SPI desteği olmayan uygulamalarda ekran görüntüsü ve fare kullanır. Klavye, fare ve ekran görüntüsü Wayland üzerinde KDE Plasma gerektirir. Windows desteği bu sürümde yok."
           >
-            Doppel works with one AT-SPI accessible Linux window at a time. It can type into fields,
-            select items and click buttons. This release has no Windows driver.
+            Doppel can open installed Linux apps and move between windows during a task. In apps with
+            AT-SPI support it types into fields, selects items, clicks buttons and sets values. It types
+            into fields that offer no AT-SPI editing, such as WebKitGTK fields, with the keyboard. Apps
+            without AT-SPI support work through screenshots and the pointer. Keyboard, pointer and
+            screenshots need KDE Plasma on Wayland. This release has no Windows driver.
           </p>
         </details>
         <details>
@@ -91,11 +95,13 @@
             Does my data leave my computer?
           </summary>
           <p
-            data-tr="Çevrimdışı demo yerel çalışır. Gerçek bir pencerede istemciyle veya yapılandırdığın modelle metin paylaşılmadan önce onay istenir. Hassas bilgi içermeyen bir pencereyle başla."
+            data-tr="Çevrimdışı demo yerel çalışır. Gerçek bir pencerede istemciyle veya yapılandırdığın modelle metin ya da ekran görüntüsü paylaşılmadan önce onay istenir. Ekran görüntüsü pencerede görünen her şeyi içerebilir ve sohbet geçmişine kaydedilmez. Yerel Qwen modeli verileri cihazda tutar. Harici sağlayıcılar paylaşılan verileri cihaz dışına aktarabilir. Hassas bilgi içermeyen bir pencereyle başla."
           >
-            The offline demo stays local. For a real window, Doppel asks before sharing text with the MCP
-            client or the configured provider. Start with a window that contains no sensitive
-            information.
+            The offline demo stays local. For a real window, Doppel asks before sharing text or a
+            screenshot with the MCP client or the configured provider. A screenshot can show anything
+            visible in the window and is not saved in chat history. The local Qwen model keeps data on
+            the device. External providers can receive what is shared with them. Start with a window that
+            contains no sensitive information.
           </p>
         </details>
       </section>

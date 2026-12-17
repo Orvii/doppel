@@ -30,10 +30,10 @@
       href="assets/fonts/inter-latin-wght-normal.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <link rel="stylesheet" href="assets/site.css?v=5" />
     <script src="assets/shell.js?v=4" defer></script>
     <script src="assets/pixels.js?v=4" defer></script>
-    <script src="assets/site.js?v=4" defer></script>
+    <script src="assets/site.js?v=5" defer></script>
   </head>
   <body data-page="how">
     <div id="shell"><a href="./">Doppel</a></div>
@@ -44,10 +44,11 @@
           <h1 data-tr="Pencereden iş akışına.">From window to workflow.</h1>
           <p
             class="lead"
-            data-tr="Doppel, erişilebilirlik arayüzü üzerinden bir metin modelini tek bir Linux penceresine bağlar. Örneğini görmek istediğin adımı seç."
+            data-tr="Ne istediğini yaz. Doppel uygulamayı bulur, pencereyi erişilebilirlik metni olarak okur, bir sonraki adımı planlar, onayınla uygular ve sonucu doğrular. Metin yetmediğinde klavye, fare ve ekran görüntüsü kullanabilir. Örneğini görmek istediğin adımı seç."
           >
-            Doppel connects a text-only model to one Linux window through the accessibility interface.
-            Pick a step below to see the data it uses.
+            Describe the task. Doppel finds the app, reads its window as accessibility text, plans the next
+            step, applies it after your approval and checks the result. When text is not enough it can use
+            the keyboard, the pointer and a screenshot. Pick a step below to see the data it uses.
           </p>
         </div>
         <div class="figure" aria-hidden="true" data-art="read"></div>
@@ -60,9 +61,11 @@
               ><span
                 ><strong data-tr="Pencereyi metin olarak oku">Read a window as text</strong
                 ><span
-                  data-tr="Bir Linux penceresi seç. Doppel, AT-SPI üzerinden erişebildiği alanları ve düğmeleri numaralandırır. Böylece sadece metin okuyan bir model bile nereye yazacağını bilir."
-                  >Pick a Linux window. Doppel numbers the fields and buttons it can read through AT-SPI.
-                  Even a text-only model can tell which field to fill in.</span
+                  data-tr="Doppel uygulamayı açar veya açık pencereyi bulur ve AT-SPI üzerinden erişebildiği alanları ve düğmeleri numaralandırır. Böylece sadece metin okuyan bir model bile nereye yazacağını bilir. Denetimler eksik veya belirsizse, Visual mode açıkken ajan pencerenin ekran görüntüsünü isteyebilir."
+                  >Doppel opens the app or finds its window and numbers the fields and buttons it can read
+                  through AT-SPI. Even a text-only model can tell which field to fill in. When controls are
+                  missing or unclear and Visual mode is on, the agent can ask for a screenshot of the
+                  window.</span
                 ></span
               >
             </button>
@@ -71,9 +74,11 @@
               ><span
                 ><strong data-tr="Ajan önerir, sen onaylarsın">Review each action</strong
                 ><span
-                  data-tr="Gerçek bir pencerenin metnini paylaşmadan önce Doppel senden izin ister. Ajan önce adını yazmayı, sonra rengi seçip kaydetmeyi önerir. Her işlemden önce onayın gerekir."
-                  >Doppel asks before sharing text from a real window. The agent proposes typing a name,
-                  selecting a color and saving. You approve each action before it runs.</span
+                  data-tr="Doppel bir pencerenin metnini veya görüntüsünü paylaşmadan önce senden izin ister. Ajan tıklama, seçme, yazma, kısayol, koordinatla tıklama veya kaydırma önerir. Her işlemden önce onayın gerekir. Klavye ve fare girdisi yalnızca hedef pencere öndeyken gönderilir. Tıklamadan önce imlecin konumu doğrulanır."
+                  >Doppel asks before sharing a window's text or a screenshot. The agent proposes a click,
+                  a selection, typing, a shortcut, or a click or scroll at a point in the screenshot. You
+                  approve each action before it runs. Keyboard and pointer input is sent only while the
+                  target window is in front, and the pointer position is checked before a click.</span
                 ></span
               >
             </button>
@@ -103,10 +108,12 @@
         <div>
           <h2 data-tr="Pencere değişirse ne olur?">What if the window changes?</h2>
           <p
-            data-tr="Pencere, uygulama veya hedef beklenen durumla eşleşmezse Doppel durur. Önceki adımlar geri alınmaz. Tek kayıtta bir değer ve en fazla dört farklı hedef kullanılabilir."
+            data-tr="Pencere, uygulama veya hedef beklenen durumla eşleşmezse Doppel durur. Başka bir pencere öne geçerse hiçbir tuş gönderilmez. Bir eylem görünür bir etki bırakmazsa veya aynı adım değişmeyen bir pencerede tekrar edilmek istenirse görev durur. Önceki adımlar geri alınmaz. Tek kayıtta bir değer ve en fazla dört farklı hedef kullanılabilir."
           >
-            Doppel stops if the window, process or target no longer matches. Earlier steps stay applied.
-            Each record supports one value and up to four distinct targets.
+            Doppel stops if the window, process or target no longer matches. No key is sent if another
+            window comes to the front. A task also stops when an action shows no visible effect or the
+            same step is proposed again in an unchanged window. Earlier steps stay applied. Each record
+            supports one value and up to four distinct targets.
           </p>
           <a class="text-link" href="animations.html?scene=safety"
             ><span data-tr="Güvenlik örneğini izle">See the safety check</span

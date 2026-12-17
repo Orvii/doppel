@@ -193,16 +193,31 @@ $("#lang").onclick = () => {
     localStorage.setItem("doppel-lang", tr ? "tr" : "en");
   } catch {}
 };
+// Dar ekranda ikinci plandaki denetimleri açılır menüye taşı.
+const compact = matchMedia("(max-width: 740px)");
+const githubLink = $(".actions .gh");
+function compactNav() {
+  menu(false);
+  if (compact.matches) {
+    $("#links").append(githubLink, $("#motion"));
+  } else {
+    $("#lang").before($("#motion"));
+    $("#toggle").before(githubLink);
+  }
+}
+compact.addEventListener("change", compactNav);
+compactNav();
 function menu(open) {
   $("#links").classList.toggle("open", open);
   $("#toggle").setAttribute("aria-expanded", open);
 }
 $("#toggle").onclick = () => menu(!$("#links").classList.contains("open"));
 document.addEventListener("click", (e) => {
-  if (!e.target.closest("#toggle")) menu(false);
+  if (!e.target.closest("#toggle, #motion")) menu(false);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
+    if ($("#links").classList.contains("open")) $("#toggle").focus();
     menu(false);
     if ($("#demo")?.classList.contains("large")) $("#expand-demo").click();
   }
