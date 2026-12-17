@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-tr="Doppel — Sık sorulanlar">Doppel — FAQ</title>
+    <meta
+      name="description"
+      content="Find out which apps are supported, what stays local and when a model is used."
+    />
+    <link rel="canonical" href="https://orvii.github.io/doppel/faq.html" />
+    <meta name="theme-color" content="#0b0a14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Doppel — FAQ" />
+    <meta
+      property="og:description"
+      content="Find out which apps are supported, what stays local and when a model is used."
+    />
+    <meta property="og:url" content="https://orvii.github.io/doppel/faq.html" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
+    <meta property="og:image:alt" content="Doppel — FAQ" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script src="assets/shell.js?v=4" defer></script>
+    <script src="assets/pixels.js?v=4" defer></script>
+    <script src="assets/site.js?v=4" defer></script>
+  </head>
+  <body data-page="faq">
+    <div id="shell"><a href="./">Doppel</a></div>
+    <main id="main">
+      <div class="wrap heading">
+        <div>
+          <p class="kicker" data-tr="Sık sorulanlar">FAQ</p>
+          <h1 data-tr="Sorular ve yanıtlar.">Common questions.</h1>
+        </div>
+        <div class="figure" aria-hidden="true" data-art="help"></div>
+      </div>
+      <section class="wrap questions">
+        <details>
+          <summary data-tr="Modelim görüntü okuyamıyor. Doppel çalışır mı?">
+            Can I use a text-only model?
+          </summary>
+          <p
+            data-tr="Evet. Uygulamanın sunduğu erişilebilirlik bilgisi yeterliyse ajan numaralı hedeflerle çalışabilir. Görsel içine çizilen yazılar ve etiketsiz düğmeler erişilemeyebilir."
+          >
+            Yes. When an app exposes enough accessibility information, the agent can work with numbered
+            targets. Text drawn inside images and unlabeled controls can be inaccessible.
+          </p>
+        </details>
+        <details>
+          <summary data-tr="Doppel hangi uygulamaları yönetebilir?">
+            Which apps can Doppel control?
+          </summary>
+          <p
+            data-tr="Doppel, AT-SPI desteği olan tek bir Linux penceresinde çalışır. Giriş alanlarına yazabilir, listeden öğe seçebilir ve düğmelere basabilir. Windows desteği bu sürümde yok."
+          >
+            Doppel works with one AT-SPI accessible Linux window at a time. It can type into fields,
+            select items and click buttons. This release has no Windows driver.
+          </p>
+        </details>
+        <details>
+          <summary data-tr="Önbellekte neler tutuluyor?">What goes into the action cache?</summary>
+          <p
+            data-tr="Yerel kayıtlar işlem türlerini, hedef numaralarını ve durum özetlerini içerir. Girilen değer ve ham pencere metni diske yazılmaz. Özetler şifreleme sağlamaz."
+          >
+            Local records hold action types, target numbers and state digests. The cache omits typed
+            values and raw window text. Digests do not provide encryption.
+          </p>
+        </details>
+        <details>
+          <summary data-tr="Akışı tekrarlamak token harcar mı?">Does a replay cost tokens?</summary>
+          <p
+            data-tr="Eşleşen kayıt kullanıldığında Doppel kendi planlayıcısını çağırmaz. MCP istemcisinin kullandığı model çağrıları ücretli olabilir."
+          >
+            A matching replay skips Doppel’s planner. Your MCP client may still call its own model and
+            incur charges.
+          </p>
+        </details>
+        <details>
+          <summary data-tr="Verilerim bilgisayarımdan çıkar mı?">
+            Does my data leave my computer?
+          </summary>
+          <p
+            data-tr="Çevrimdışı demo yerel çalışır. Gerçek bir pencerede istemciyle veya yapılandırdığın modelle metin paylaşılmadan önce onay istenir. Hassas bilgi içermeyen bir pencereyle başla."
+          >
+            The offline demo stays local. For a real window, Doppel asks before sharing text with the MCP
+            client or the configured provider. Start with a window that contains no sensitive
+            information.
+          </p>
+        </details>
+      </section>
+      <div class="wrap forward">
+        <a href="install.html"
+          ><span data-tr="Hemen başla">Get started</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

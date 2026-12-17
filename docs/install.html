@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-tr="Doppel — Kurulum">Doppel — Quickstart</title>
+    <meta
+      name="description"
+      content="Build the Rust and Tauri desktop app and try the offline demo on Linux. Copy the MCP configuration command."
+    />
+    <link rel="canonical" href="https://orvii.github.io/doppel/install.html" />
+    <meta name="theme-color" content="#0b0a14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Doppel — Quickstart" />
+    <meta
+      property="og:description"
+      content="Build the Rust and Tauri desktop app and try the offline demo on Linux. Copy the MCP configuration command."
+    />
+    <meta property="og:url" content="https://orvii.github.io/doppel/install.html" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
+    <meta property="og:image:alt" content="Doppel — Quickstart" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script src="assets/shell.js?v=4" defer></script>
+    <script src="assets/pixels.js?v=4" defer></script>
+    <script src="assets/site.js?v=4" defer></script>
+  </head>
+  <body data-page="install">
+    <div id="shell"><a href="./">Doppel</a></div>
+    <main id="main">
+      <div class="wrap heading">
+        <div>
+          <p class="kicker" data-tr="Rust · Tauri 2 · MCP">Rust · Tauri 2 · MCP</p>
+          <h1 data-tr="Linux’ta çalıştır.">Run Doppel on Linux.</h1>
+        </div>
+        <div class="figure" aria-hidden="true" data-art="install"></div>
+      </div>
+      <section class="section wrap start" id="install">
+        <div>
+          <h2 data-tr="Ön koşullar">Prerequisites</h2>
+          <p
+            class="copy"
+            data-tr="Rust ve Cargo’yu, ardından GTK 3 ve WebKitGTK 4.1 geliştirme paketlerini kur. Çevrimdışı demo için API anahtarı gerekmez."
+          >
+            Install Rust with Cargo and the GTK 3 and WebKitGTK 4.1 development packages. The offline
+            demo needs no API key.
+          </p>
+          <a data-doc class="text-link" href="https://github.com/Orvii/doppel#readme"
+            ><span data-tr="Belgeleri oku">Read the docs</span
+            ><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <div class="terminal">
+          <div class="term-top">
+            <div class="switch" role="group" aria-label="Commands">
+              <button aria-pressed="true" data-cmd="0" data-tr="Kurulum">Build</button
+              ><button aria-pressed="false" data-cmd="1" data-tr="Masaüstü">Desktop</button
+              ><button aria-pressed="false" data-cmd="2">MCP</button>
+            </div>
+            <button id="copy" aria-live="polite">
+              <svg aria-hidden="true"><use href="#copy-icon" /></svg><span data-tr="Kopyala">Copy</span>
+            </button>
+          </div>
+          <pre id="commands"><code>git clone https://github.com/Orvii/doppel.git
+cd doppel/src-tauri
+cargo build --locked
+./target/debug/doppel --demo</code></pre>
+          <p class="instruction"></p>
+        </div>
+      </section>
+      <section class="wrap callout">
+        <div class="figure" data-art="replay"></div>
+        <div>
+          <h2 data-tr="İlk çalıştırmada">Your first run</h2>
+          <p
+            data-tr="Çevrimdışı örnek Orvii adını yazar, Green seçer ve kaydeder. Ardından Berkay için aynı adımları tekrarlar. Gerçek bir pencereyi kontrol etmek için grafik oturumu, AT-SPI ve D-Bus gerekir."
+          >
+            The offline example saves Orvii in Green, then replays those steps with Berkay. Working with
+            a real window requires a graphical session, AT-SPI and a D-Bus session bus.
+          </p>
+          <a href="animations.html?scene=installation" class="text-link"
+            ><span data-tr="Kurulumu izle">Watch the installation</span
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </section>
+      <div class="wrap forward">
+        <a href="mcp.html"
+          ><span data-tr="Ajanını bağla">Connect your agent</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

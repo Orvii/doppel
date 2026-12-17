@@ -3,21 +3,23 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Doppel — Control Linux apps with text</title>
+    <title data-tr="Doppel — Linux uygulamalarını metinle yönet">
+      Doppel — Control Linux apps with text
+    </title>
     <meta
       name="description"
-      content="Give AI agents text-based control of Linux apps without screenshots. Explore the interactive demo, replay a workflow, and connect Doppel to an MCP client. Open source, built with Rust and Tauri."
+      content="Let AI agents fill forms, click buttons and replay actions without screenshots. Open source, built for Linux with Rust, Tauri and MCP."
     />
     <link rel="canonical" href="https://orvii.github.io/doppel/" />
-    <meta name="theme-color" content="#090b0b" />
+    <meta name="theme-color" content="#0b0a14" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Doppel — Control Linux apps with text" />
     <meta
       property="og:description"
-      content="Read controls as text, approve actions and replay verified workflows on Linux."
+      content="Let AI agents fill forms, click buttons and replay actions without screenshots. Open source, built for Linux with Rust, Tauri and MCP."
     />
     <meta property="og:url" content="https://orvii.github.io/doppel/" />
-    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=3" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
     <meta property="og:image:alt" content="Doppel — Control Linux apps with text" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -30,8 +32,11 @@
       href="assets/fonts/inter-latin-wght-normal.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/site.css?v=3" />
-    <script src="assets/site.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script src="assets/shell.js?v=4" defer></script>
+    <script src="assets/pixels.js?v=4" defer></script>
+    <script src="assets/site.js?v=4" defer></script>
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -47,118 +52,11 @@
       }
     </script>
   </head>
-  <body>
-    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
-      <symbol id="mark" viewBox="0 0 34 34">
-        <path
-          d="M3 3v23l7-6 11-.5z"
-          stroke="currentColor"
-          stroke-width="2"
-          fill="none"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M12 9.5v23l7-6 11-.5z"
-          fill="var(--lime)"
-          stroke="var(--lime)"
-          stroke-width="1.8"
-          stroke-linejoin="round"
-        />
-      </symbol>
-      <symbol id="github" viewBox="0 0 24 24">
-        <path
-          stroke="none"
-          fill="currentColor"
-          d="M12 .6C5.6.6.5 5.8.5 12.1c0 5.1 3.3 9.4 7.9 11 .6.1.8-.2.8-.5v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.5-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11.8 11.8 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.1.8 2.1v3.2c0 .3.2.6.8.5 4.6-1.6 7.9-5.9 7.9-11C23.8 5.8 18.5.6 12 .6Z"
-        />
-      </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
-      <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></symbol>
-      <symbol id="play-icon" viewBox="0 0 24 24">
-        <path
-          fill="currentColor"
-          stroke-width="1.5"
-          d="M5.5 4.5q0-2 2-.8L20 11q1.7 1 0 2L7.5 20.3q-2 1.2-2-.8Z"
-        />
-      </symbol>
-      <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 4v6h6M3.7 9a8.7 8.7 0 1 1 .9 8" /></symbol>
-      <symbol id="globe" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9.5" />
-        <ellipse cx="12" cy="12" rx="4" ry="9.5" />
-        <path d="M2.5 12h19" />
-      </symbol>
-      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
-      <symbol id="copy-icon" viewBox="0 0 24 24">
-        <rect x="8" y="8" width="13" height="13" rx="3" />
-        <path d="M15 4.8A2 2 0 0 0 13 3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2" />
-      </symbol>
-
-      <symbol id="term" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-1h7" /></symbol>
-      <symbol id="cursor" viewBox="0 0 24 24">
-        <path d="m4 3 16 12-8 .5-5.5 5Z" fill="currentColor" stroke="#101210" stroke-width="1.3" />
-      </symbol>
-      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18" /></symbol>
-      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></symbol>
-      <symbol id="window" viewBox="0 0 24 24">
-        <rect x="2" y="4" width="20" height="16" rx="2" />
-        <path d="M2 9h20M6 6.5h.1" />
-      </symbol>
-      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
-      <symbol id="info" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 16v-5m0-3v.1" />
-      </symbol>
-      <symbol id="pad" viewBox="0 0 24 24">
-        <path
-          fill-rule="evenodd"
-          fill="currentColor"
-          stroke="none"
-          d="M4 5h16v2h2v4h2v9h-5v-2h-2v-2H7v2H5v2H0v-9h2V7h2zm1 3v2H3v2h2v2h2v-2h2v-2H7V8zm13 0v2h2V8zm-3 3v2h2v-2z"
-        />
-      </symbol>
-      <symbol id="read" viewBox="0 0 24 24">
-        <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 9h10M7 13h8m-8 4h4" />
-      </symbol>
-      <symbol id="approve" viewBox="0 0 24 24">
-        <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zm-4 9 3 3 5-6" />
-      </symbol>
-      <symbol id="repeat" viewBox="0 0 24 24">
-        <path d="M20 8a9 9 0 1 0 1 7M20 3v6h-6m-4 0 5 3-5 3z" />
-      </symbol>
-    </svg>
-    <a class="skip" href="#main" data-tr="İçeriğe geç">Skip to content</a>
-    <header id="top">
-      <div class="wrap bar">
-        <a class="brand" href="#top"
-          ><svg aria-hidden="true"><use href="#mark" /></svg>Doppel</a
-        >
-        <nav id="links" aria-label="Navigation">
-          <a href="#demo">Demo</a><a href="#how" data-tr="Nasıl çalışır?">How it works</a>
-          <a href="#install" data-tr="Kurulum">Quickstart</a>
-          <a href="#mcp">MCP</a><a href="#faq" data-tr="SSS">FAQ</a>
-          <a data-doc href="https://github.com/Orvii/doppel#readme"
-            ><span data-tr="Belgeler">Docs</span><svg aria-hidden="true"><use href="#out" /></svg
-          ></a>
-        </nav>
-        <div class="actions">
-          <button id="lang" aria-label="TR · Türkçe">
-            <svg aria-hidden="true"><use href="#globe" /></svg><span>TR</span>
-          </button>
-          <a class="gh" href="https://github.com/Orvii/doppel"
-            ><svg aria-hidden="true"><use href="#github" /></svg>GitHub<svg
-              aria-hidden="true"
-              class="out"
-            >
-              <use href="#out" /></svg
-          ></a>
-          <button id="toggle" aria-label="Menu" aria-expanded="false" aria-controls="links">
-            <svg aria-hidden="true"><use href="#menu" /></svg>
-          </button>
-        </div>
-      </div>
-    </header>
+  <body data-page="index">
+    <div id="shell"><a href="./">Doppel</a></div>
     <main id="main">
       <section class="hero">
+        <div id="sky" aria-hidden="true"></div>
         <div class="wrap hero-inner">
           <div class="intro">
             <div class="eyebrow">
@@ -175,344 +73,80 @@
               Doppel turns Linux windows into text your AI agent can read. Your agent can fill forms,
               click buttons and repeat tasks without screenshots.
             </p>
+
             <div class="cta">
-              <a class="btn primary" href="#install"
-                ><span data-tr="Hemen başla">Get started</span
-                ><svg aria-hidden="true"><use href="#arrow" /></svg
-              ></a>
-              <a class="btn" href="#demo" id="play"
+              <a class="btn primary" href="demo.html?run=1" id="play"
                 ><svg aria-hidden="true"><use href="#play-icon" /></svg
                 ><span data-tr="Demoyu çalıştır">Run demo</span></a
               >
+              <a class="btn" href="install.html"
+                ><span data-tr="Hemen başla">Get started</span
+                ><svg aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
             </div>
           </div>
-          <div class="machine" aria-hidden="true">
-            <div class="stars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <img src="assets/doppel-crt.webp" width="1536" height="1024" alt="" fetchpriority="high" />
-          </div>
+          <button
+            class="machine"
+            aria-label="Change the computer’s expression"
+            title="Change expression"
+          ></button>
         </div>
+        <div class="horizon" aria-hidden="true"><div></div></div>
       </section>
-      <section class="wrap" id="demo" aria-labelledby="demo-title">
-        <div class="deck">
-          <div class="demo-bar">
-            <h2 id="demo-title">
-              <svg aria-hidden="true"><use href="#pad" /></svg
-              ><span data-tr="Etkileşimli demo">Interactive demo</span>
-            </h2>
-            <div class="tools">
-              <span class="local" data-tr="Tarayıcı simülasyonu">Browser simulation</span>
-              <button id="reset" title="Reset" data-title-tr="Sıfırla" aria-label="Reset">
-                <svg aria-hidden="true"><use href="#reset-icon" /></svg>
-              </button>
-              <button
-                id="expand-demo"
-                title="Expand demo"
-                data-title-tr="Demoyu genişlet"
-                aria-label="Expand demo"
-                aria-pressed="false"
-              >
-                <svg aria-hidden="true"><use href="#expand" /></svg>
-              </button>
-            </div>
-          </div>
-          <form id="workflow">
-            <svg class="prompt" aria-hidden="true"><use href="#term" /></svg>
-            <label for="name" data-tr="Ad">Name</label>
-            <input
-              id="name"
-              maxlength="20"
-              value="Orvii"
-              pattern=".*\S.*"
-              required
-              autocomplete="off"
-              spellcheck="false"
-            />
-            <label for="color" data-tr="Renk">Color</label>
-            <div class="select">
-              <select id="color" name="color">
-                <option value="Green" data-tr="Yeşil">Green</option>
-                <option value="Blue" data-tr="Mavi">Blue</option></select
-              ><svg aria-hidden="true"><use href="#down" /></svg>
-            </div>
-            <button type="submit" id="run" class="btn primary">
-              <svg aria-hidden="true"><use href="#play-icon" /></svg><span data-tr="Çalıştır">Run</span>
-            </button>
-          </form>
-          <div class="stage">
-            <div class="view">
-              <h3>
-                <svg aria-hidden="true"><use href="#window" /></svg
-                ><span data-tr="Senin gördüğün">What you see</span>
-              </h3>
-              <div class="mock">
-                <div class="titlebar"><i></i><span data-tr="Tercihler">Preferences</span></div>
-                <div class="fields">
-                  <div class="pair" data-target="0">
-                    <span data-tr="Ad">Name</span><span id="typed"></span>
-                  </div>
-                  <div class="pair">
-                    <span data-tr="Renk">Color</span
-                    ><span class="options"
-                      ><span data-target="1" data-tr="Mavi">Blue</span
-                      ><span data-target="2" data-tr="Yeşil">Green</span></span
-                    >
-                  </div>
-                  <div class="save-row">
-                    <span data-target="4" id="status"></span
-                    ><span data-target="3" data-tr="Kaydet">Save</span>
-                  </div>
-                </div>
-                <div id="pointer" aria-hidden="true">
-                  <svg><use href="#cursor" /></svg><b>Doppel</b>
-                </div>
-              </div>
-            </div>
-            <div class="bridge" aria-hidden="true">
-              <span></span><svg><use href="#mark" /></svg><span></span>
-            </div>
-            <div class="view">
-              <h3>
-                <svg aria-hidden="true"><use href="#term" /></svg
-                ><span data-tr="Ajanın okuduğu">What the agent reads</span>
-              </h3>
-              <div class="tree">
-                <div class="tree-head">
-                  <span data-tr="Pencere">Window</span><b data-tr="Tercihler">Preferences</b>
-                </div>
-                <div data-target="0"><b>[0]</b> entry <span id="arg"></span></div>
-                <div data-target="1"><b>[1]</b> item <span data-tr="Mavi">Blue</span></div>
-                <div data-target="2"><b>[2]</b> item <span data-tr="Yeşil">Green</span></div>
-                <div data-target="3"><b>[3]</b> button <span data-tr="Kaydet">Save</span></div>
-                <div data-target="4"><b>[4]</b> status <span id="evidence"></span></div>
-              </div>
-            </div>
-          </div>
-          <div class="readout">
-            <span id="phase"></span>
-            <p id="result" role="status"></p>
-            <button type="button" id="again" hidden>
-              <svg aria-hidden="true"><use href="#repeat" /></svg><span></span>
-            </button>
-          </div>
-        </div>
-        <div class="note">
-          <svg aria-hidden="true"><use href="#info" /></svg
-          ><span data-tr="Demo yalnızca bu sekmede çalışır. Masaüstüne erişmez ve model çağrısı yapmaz."
-            >The demo runs in this tab. It never accesses your desktop or calls a model.</span
-          >
-        </div>
-      </section>
-      <section id="how" class="section wrap">
-        <p class="kicker" data-tr="Nasıl çalışır?">How it works</p>
-        <h2 data-tr="Bir kez kaydet, yeni bir adla tekrarla.">Record once. Replay with a new name.</h2>
-        <div class="mechanics">
-          <div class="steps" role="group" aria-label="Workflow">
-            <button aria-pressed="true" aria-controls="example" data-step="0">
-              <svg aria-hidden="true"><use href="#read" /></svg
-              ><span
-                ><strong data-tr="Pencereyi metin olarak oku">Read a window as text</strong
-                ><span
-                  data-tr="Bir Linux penceresi seç. Doppel, AT-SPI üzerinden erişebildiği alanları ve düğmeleri numaralandırır. Böylece sadece metin okuyan bir model bile nereye yazacağını bilir."
-                  >Pick a Linux window. Doppel numbers the fields and buttons it can read through AT-SPI.
-                  Even a text-only model can tell which field to fill in.</span
-                ></span
-              >
-            </button>
-            <button aria-pressed="false" aria-controls="example" data-step="1">
-              <svg aria-hidden="true"><use href="#approve" /></svg
-              ><span
-                ><strong data-tr="Ajan önerir, sen onaylarsın">Review each action</strong
-                ><span
-                  data-tr="Gerçek bir pencerenin metnini paylaşmadan önce Doppel senden izin ister. Ajan önce adını yazmayı, sonra rengi seçip kaydetmeyi önerir. Her işlemden önce onayın gerekir."
-                  >Doppel asks before sharing text from a real window. The agent proposes typing a name,
-                  selecting a color and saving. You approve each action before it runs.</span
-                ></span
-              >
-            </button>
-            <button aria-pressed="false" aria-controls="example" data-step="2">
-              <svg aria-hidden="true"><use href="#repeat" /></svg
-              ><span
-                ><strong data-tr="Adı değiştir, adımları kullan">Change the name, keep the steps</strong
-                ><span
-                  data-tr="Başlangıç durumu eşleşirse Doppel, kayıtlı adımları yeni adla uygular. Planlayıcıyı tekrar çağırmaz. Her adımı doğrular ve sonuç beklenenden farklıysa durur."
-                  >When the starting state matches, Doppel reuses the recorded steps with the new name,
-                  skipping its planner. It verifies each step and stops if the result differs.</span
-                ></span
-              >
-            </button>
-          </div>
-          <div class="terminal" id="example" aria-live="polite">
-            <div class="term-top">
-              <span id="tool-name">doppel_observe</span><span class="protocol">MCP</span>
-            </div>
-            <pre id="example-code"></pre>
-            <p id="explain"></p>
-          </div>
-        </div>
-      </section>
-      <section class="section wrap start" id="install">
-        <div>
-          <p class="kicker" data-tr="Rust · Tauri 2 · MCP">Rust · Tauri 2 · MCP</p>
-          <h2 data-tr="Linux’ta çalıştır.">Run Doppel on Linux.</h2>
+      <section class="wrap tour" aria-label="Doppel">
+        <a href="how.html"
+          ><div class="art" data-art="read"></div>
+          <h2 data-tr="Ekranı metinle oku">Read the window</h2>
           <p
-            class="copy"
-            data-tr="Rust ve Cargo’yu, ardından GTK 3 ve WebKitGTK 4.1 geliştirme paketlerini kur. Çevrimdışı demo için API anahtarı gerekmez."
+            data-tr="Doppel, penceredeki erişilebilir alanları ve düğmeleri numaralandırır. Ajanın bir görsel modele ihtiyaç duymaz."
           >
-            Install Rust with Cargo and the GTK 3 and WebKitGTK 4.1 development packages. The offline
-            demo needs no API key.
+            Doppel gives each accessible field and button a number your agent can use without a vision
+            model.
           </p>
-          <a data-doc class="text-link" href="https://github.com/Orvii/doppel#readme"
-            ><span data-tr="Belgeleri oku">Read the docs</span
-            ><svg aria-hidden="true"><use href="#out" /></svg
-          ></a>
-        </div>
-        <div class="terminal">
-          <div class="term-top">
-            <div class="switch" role="group" aria-label="Commands">
-              <button aria-pressed="true" data-cmd="0" data-tr="Kurulum">Build</button
-              ><button aria-pressed="false" data-cmd="1" data-tr="Masaüstü">Desktop</button
-              ><button aria-pressed="false" data-cmd="2">MCP</button>
-            </div>
-            <button id="copy" aria-live="polite">
-              <svg aria-hidden="true"><use href="#copy-icon" /></svg><span data-tr="Kopyala">Copy</span>
-            </button>
-          </div>
-          <pre id="commands"><code>git clone https://github.com/Orvii/doppel.git
-cd doppel/src-tauri
-cargo build --locked
-./target/debug/doppel --demo</code></pre>
-          <p class="instruction"></p>
-        </div>
-      </section>
-      <section id="mcp" class="section wrap">
-        <p class="kicker">Model Context Protocol</p>
-        <h2 data-tr="Kendi ajanını bağla.">Connect your agent.</h2>
-        <p
-          class="lead"
-          data-tr="MCP, ajanın Doppel’e komut göndermesini sağlar. Kurulumdaki MCP komutunun çıktısını istemcine ekle. Önce yerleşik deneme formuyla başla."
-        >
-          MCP lets your agent call Doppel’s tools. Add the configuration from the MCP tab above to your
-          client. Start with the built-in demo form.
-        </p>
-        <div class="flow">
-          <div>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M11 1h2v4h6v2h2v3h2v7h-2v2h-2v2H5v-2H3v-2H1v-7h2V7h2V5h6zm-6 6v12h14V7zm2 3h3v4H7zm7 0h3v4h-3zm-5 6h6v1H9z"
-                fill-rule="evenodd"
-              />
-            </svg>
-            <strong data-tr="Yapay zekâ ajanı">Your AI agent</strong>
-            <p data-tr="İsteğini adımlara ayırır.">Plans the actions.</p>
-          </div>
-          <span aria-hidden="true">MCP</span>
-          <div>
-            <svg aria-hidden="true"><use href="#mark" /></svg><strong>Doppel</strong>
-            <p data-tr="Hedefleri ve sonucu doğrular.">Checks targets and results.</p>
-          </div>
-          <span aria-hidden="true">AT-SPI</span>
-          <div>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M2 2h20v2h2v14h-2v2H2v-2H0V4h2zm0 2v14h20V4zm2 2h16v10H4zm3 15h10v2H7z"
-                fill-rule="evenodd"
-              />
-            </svg>
-            <strong data-tr="Linux penceresi">Linux window</strong>
-            <p data-tr="Seçtiğin uygulamada işlem yapılır.">Acts in your chosen app.</p>
-          </div>
-        </div>
-        <div class="ask">
-          <div>
-            <h3 data-tr="Demo formunda ajanına şunu söyle">Try this prompt on the demo form</h3>
-            <p
-              id="sample"
-              data-tr="Doppel demo formunu oku. doppel_record ile Orvii yazma, Green seçme ve Save düğmesine basma adımlarını kaydet. Beklenen sonuç “Saved {value} Green”. Formu sıfırla ve yeniden oku. doppel_replay ile aynı akışı Berkay adıyla tekrarla."
-            >
-              Read the Doppel demo form. Use doppel_record to type Orvii, select Green and click Save.
-              Expect “Saved {value} Green”. Reset the form and read it again. Use doppel_replay with the
-              same template and Berkay as the new value.
-            </p>
-          </div>
-          <button id="copy-sample" class="btn" aria-live="polite">
-            <svg aria-hidden="true"><use href="#copy-icon" /></svg
-            ><span data-tr="Kopyala">Copy prompt</span>
-          </button>
-        </div>
-        <a class="text-link" id="config" href="#install"
-          ><span data-tr="MCP komutunu göster">Show MCP command</span
+          <span data-tr="Nasıl çalışır?">How it works</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <a href="demo.html"
+          ><div class="art" data-art="act"></div>
+          <h2 data-tr="Adımları izle">Follow the actions</h2>
+          <p
+            data-tr="Ajanın formu doldurmasını, renk seçmesini ve sonucu doğrulamasını tarayıcıda adım adım izle."
+          >
+            Watch an agent fill a form, choose a color and check the result in a browser simulation.
+          </p>
+          <span data-tr="Demoyu dene">Try the demo</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+        <a href="animations.html?scene=action-cache"
+          ><div class="art" data-art="replay"></div>
+          <h2 data-tr="Kaydet ve tekrarla">Record and replay</h2>
+          <p
+            data-tr="Başlangıç koşulları eşleştiğinde aynı işlemleri yeni bir değerle tekrarla. Doppel yeniden plan yapmadan her adımı kontrol eder."
+          >
+            When the starting state matches, reuse the steps with a new value. Doppel verifies each
+            action without replanning.
+          </p>
+          <span data-tr="Tekrarı izle">Watch replay</span
           ><svg aria-hidden="true"><use href="#arrow" /></svg
         ></a>
       </section>
-      <section class="section wrap faq" id="faq">
+      <section class="wrap home-cta">
+        <div class="figure" data-art="agent"></div>
         <div>
-          <p class="kicker" data-tr="Sık sorulanlar">FAQ</p>
-          <h2 data-tr="Sorular ve yanıtlar.">Common questions.</h2>
+          <p class="kicker">Model Context Protocol</p>
+          <h2 data-tr="Kendi ajanını bağla.">Bring your own agent.</h2>
+          <p
+            data-tr="MCP istemcinden Doppel’e istek gönder. Hangi pencereyi paylaşacağını ve hangi adımlara izin vereceğini sen seç."
+          >
+            Connect an MCP client to Doppel. Choose which window to share and approve each action
+            yourself.
+          </p>
         </div>
-        <div>
-          <details>
-            <summary data-tr="Modelim görüntü okuyamıyor. Doppel çalışır mı?">
-              Can I use a text-only model?
-            </summary>
-            <p
-              data-tr="Evet. Uygulamanın sunduğu erişilebilirlik bilgisi yeterliyse ajan numaralı hedeflerle çalışabilir. Görsel içine çizilen yazılar ve etiketsiz düğmeler erişilemeyebilir."
-            >
-              Yes. When an app exposes enough accessibility information, the agent can work with numbered
-              targets. Text drawn inside images and unlabeled controls can be inaccessible.
-            </p>
-          </details>
-          <details>
-            <summary data-tr="Doppel hangi uygulamaları yönetebilir?">
-              Which apps can Doppel control?
-            </summary>
-            <p
-              data-tr="Doppel, AT-SPI desteği olan tek bir Linux penceresinde çalışır. Giriş alanlarına yazabilir, listeden öğe seçebilir ve düğmelere basabilir. Windows desteği bu sürümde yok."
-            >
-              Doppel works with one AT-SPI accessible Linux window at a time. It can type into fields,
-              select items and click buttons. This release has no Windows driver.
-            </p>
-          </details>
-          <details>
-            <summary data-tr="Önbellekte neler tutuluyor?">What goes into the action cache?</summary>
-            <p
-              data-tr="Yerel kayıtlar işlem türlerini, hedef numaralarını ve durum özetlerini içerir. Girilen değer ve ham pencere metni diske yazılmaz. Özetler şifreleme sağlamaz."
-            >
-              Local records hold action types, target numbers and state digests. The cache omits typed
-              values and raw window text. Digests do not provide encryption.
-            </p>
-          </details>
-          <details>
-            <summary data-tr="Akışı tekrarlamak token harcar mı?">Does a replay cost tokens?</summary>
-            <p
-              data-tr="Eşleşen kayıt kullanıldığında Doppel kendi planlayıcısını çağırmaz. MCP istemcisinin kullandığı model çağrıları ücretli olabilir."
-            >
-              A matching replay skips Doppel’s planner. Your MCP client may still call its own model and
-              incur charges.
-            </p>
-          </details>
-          <details>
-            <summary data-tr="Verilerim bilgisayarımdan çıkar mı?">
-              Does my data leave my computer?
-            </summary>
-            <p
-              data-tr="Çevrimdışı demo yerel çalışır. Gerçek bir pencerede istemciyle veya yapılandırdığın modelle metin paylaşılmadan önce onay istenir. Hassas bilgi içermeyen bir pencereyle başla."
-            >
-              The offline demo stays local. For a real window, Doppel asks before sharing text with the
-              MCP client or the configured provider. Start with a window that contains no sensitive
-              information.
-            </p>
-          </details>
-        </div>
+        <a href="mcp.html" class="btn"
+          ><span data-tr="MCP rehberi">MCP guide</span><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
       </section>
     </main>
-    <footer class="wrap">
-      <a href="#top" class="brand"
-        ><svg aria-hidden="true"><use href="#mark" /></svg>Doppel</a
-      ><span data-tr="Orvii tarafından geliştirildi">Built by Orvii</span
-      ><a href="https://github.com/Orvii/doppel/blob/master/LICENSE">MIT</a
-      ><a href="https://github.com/Orvii/doppel"
-        >GitHub <svg aria-hidden="true"><use href="#out" /></svg
-      ></a>
-    </footer>
+    <footer></footer>
   </body>
 </html>

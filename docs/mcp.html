@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-tr="Doppel — MCP bağlantısı">Doppel — MCP integration</title>
+    <meta
+      name="description"
+      content="Connect an MCP client, use the demo tools and try a sample recording and replay prompt."
+    />
+    <link rel="canonical" href="https://orvii.github.io/doppel/mcp.html" />
+    <meta name="theme-color" content="#0b0a14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Doppel — MCP integration" />
+    <meta
+      property="og:description"
+      content="Connect an MCP client, use the demo tools and try a sample recording and replay prompt."
+    />
+    <meta property="og:url" content="https://orvii.github.io/doppel/mcp.html" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
+    <meta property="og:image:alt" content="Doppel — MCP integration" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script src="assets/shell.js?v=4" defer></script>
+    <script src="assets/pixels.js?v=4" defer></script>
+    <script src="assets/site.js?v=4" defer></script>
+  </head>
+  <body data-page="mcp">
+    <div id="shell"><a href="./">Doppel</a></div>
+    <main id="main">
+      <div class="wrap heading">
+        <div>
+          <p class="kicker" data-tr="Model Context Protocol">Model Context Protocol</p>
+          <h1 data-tr="Kendi ajanını bağla.">Connect your agent.</h1>
+        </div>
+        <div class="figure" aria-hidden="true" data-art="agent"></div>
+      </div>
+      <section id="mcp" class="wrap section">
+        <p
+          class="lead"
+          data-tr="MCP, ajanın Doppel’e komut göndermesini sağlar. Kurulumdaki MCP komutunun çıktısını istemcine ekle. Önce yerleşik deneme formuyla başla."
+        >
+          MCP lets your agent call Doppel’s tools. Add the configuration from the MCP tab on the
+          Quickstart page to your client. Start with the built-in demo form.
+        </p>
+        <div class="flow">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M11 1h2v4h6v2h2v3h2v7h-2v2h-2v2H5v-2H3v-2H1v-7h2V7h2V5h6zm-6 6v12h14V7zm2 3h3v4H7zm7 0h3v4h-3zm-5 6h6v1H9z"
+                fill-rule="evenodd"
+              />
+            </svg>
+            <strong data-tr="Yapay zekâ ajanı">Your AI agent</strong>
+            <p data-tr="İsteğini adımlara ayırır.">Plans the actions.</p>
+          </div>
+          <span aria-hidden="true">MCP</span>
+          <div>
+            <svg aria-hidden="true"><use href="#mark" /></svg><strong>Doppel</strong>
+            <p data-tr="Hedefleri ve sonucu doğrular.">Checks targets and results.</p>
+          </div>
+          <span aria-hidden="true">AT-SPI</span>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 2h20v2h2v14h-2v2H2v-2H0V4h2zm0 2v14h20V4zm2 2h16v10H4zm3 15h10v2H7z"
+                fill-rule="evenodd"
+              />
+            </svg>
+            <strong data-tr="Linux penceresi">Linux window</strong>
+            <p data-tr="Seçtiğin uygulamada işlem yapılır.">Acts in your chosen app.</p>
+          </div>
+        </div>
+        <div class="ask">
+          <div>
+            <h2 data-tr="Demo formunda ajanına şunu söyle">Try this prompt on the demo form</h2>
+            <p
+              id="sample"
+              data-tr="Doppel demo formunu oku. doppel_record ile Orvii yazma, Green seçme ve Save düğmesine basma adımlarını kaydet. Beklenen sonuç “Saved {value} Green”. Formu sıfırla ve yeniden oku. doppel_replay ile aynı akışı Berkay adıyla tekrarla."
+            >
+              Read the Doppel demo form. Use doppel_record to type Orvii, select Green and click Save.
+              Expect “Saved {value} Green”. Reset the form and read it again. Use doppel_replay with the
+              same template and Berkay as the new value.
+            </p>
+          </div>
+          <button id="copy-sample" class="btn" aria-live="polite">
+            <svg aria-hidden="true"><use href="#copy-icon" /></svg
+            ><span data-tr="Kopyala">Copy prompt</span>
+          </button>
+        </div>
+        <a class="text-link" id="config" href="install.html?tab=mcp"
+          ><span data-tr="MCP komutunu göster">Show MCP command</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </section>
+      <div class="wrap forward">
+        <a href="install.html"
+          ><span data-tr="Linux uygulamasını kur">Get the Linux app</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

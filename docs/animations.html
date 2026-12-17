@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-tr="Doppel — SVG animasyonları">Doppel — SVG animations</title>
+    <meta
+      name="description"
+      content="Explore the Doppel animation collection, including the action cache, window checks, installation and experimental ideas."
+    />
+    <link rel="canonical" href="https://orvii.github.io/doppel/animations.html" />
+    <meta name="theme-color" content="#0b0a14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Doppel — SVG animations" />
+    <meta
+      property="og:description"
+      content="Explore the Doppel animation collection, including the action cache, window checks, installation and experimental ideas."
+    />
+    <meta property="og:url" content="https://orvii.github.io/doppel/animations.html" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
+    <meta property="og:image:alt" content="Doppel — SVG animations" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script src="assets/shell.js?v=4" defer></script>
+    <script src="assets/pixels.js?v=4" defer></script>
+    <script src="assets/site.js?v=4" defer></script>
+    <script src="assets/animations.js?v=4" defer></script>
+  </head>
+  <body data-page="animations">
+    <div id="shell"><a href="./">Doppel</a></div>
+    <main id="main">
+      <div class="wrap heading">
+        <div>
+          <p class="kicker" data-tr="SVG galerisi">SVG gallery</p>
+          <h1 data-tr="Doppel hareket hâlinde.">Doppel in motion.</h1>
+        </div>
+        <div class="figure" aria-hidden="true" data-art="replay"></div>
+      </div>
+      <section class="wrap gallery">
+        <div class="cinema">
+          <div class="player">
+            <div id="screen"></div>
+            <div class="transport">
+              <button id="back" title="Previous" data-title-tr="Önceki">
+                <svg aria-hidden="true"><use href="#prev" /></svg>
+              </button>
+              <button id="pause-film" aria-label="Pause">
+                <svg aria-hidden="true"><use href="#pause" /></svg>
+              </button>
+              <button id="next" title="Next" data-title-tr="Sonraki">
+                <svg aria-hidden="true"><use href="#arrow" /></svg>
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="1000"
+                value="0"
+                id="timeline"
+                title="Position"
+                data-title-tr="Konum"
+              />
+              <output id="time" aria-live="off"></output>
+              <button
+                id="zoom"
+                aria-label="Zoom"
+                aria-pressed="false"
+                title="Zoom"
+                data-title-tr="Yakınlaştır"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6M6 10h8" />
+                  <path class="plus" d="M10 6v8" />
+                </svg></button
+              ><button id="wide" title="Expand" data-title-tr="Genişlet">
+                <svg aria-hidden="true"><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="playlist">
+            <h2 data-tr="Sahneler">Scenes</h2>
+            <div id="scenes"></div>
+          </div>
+        </div>
+        <div class="caption">
+          <div>
+            <p id="category" class="kicker"></p>
+            <h2 id="scene-name"></h2>
+            <p id="story"></p>
+          </div>
+          <a id="open-svg" class="btn" target="_blank" rel="noopener"
+            ><span data-tr="SVG’yi aç">Open SVG</span><svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <section class="actors">
+          <p class="kicker" data-tr="Ajan çizimleri">Agent sprites</p>
+          <h2 data-tr="Ajanın ifadeleri">Meet the agent</h2>
+          <div id="cast"></div>
+        </section>
+      </section>
+      <section class="actors logos">
+        <p class="kicker" data-tr="Görsel kimlik">Brand assets</p>
+        <h2 data-tr="Doppel logoları ve çizimleri">Doppel marks and artwork</h2>
+        <div class="marks">
+          <a href="assets/brand/doppel-pixel.svg" target="_blank" rel="noopener"
+            ><span data-art="agent"></span><span data-tr="Piksel bilgisayar">Pixel computer</span></a
+          >
+          <a href="assets/brand/wordmark.svg" target="_blank" rel="noopener"
+            ><img src="assets/brand/wordmark.svg" alt="" /><span data-tr="Yazı logosu">Wordmark</span></a
+          >
+          <a href="assets/brand/logo.svg" target="_blank" rel="noopener"
+            ><img src="assets/brand/logo.svg" alt="" /><span data-tr="Logo">Logo</span></a
+          >
+          <a href="assets/brand/logo-animated.svg" target="_blank" rel="noopener"
+            ><img id="animated-brand" src="assets/brand/logo.svg" alt="" /><span data-tr="Hareketli logo"
+              >Animated logo</span
+            ></a
+          >
+          <a href="assets/brand/logo-light.svg" target="_blank" rel="noopener"
+            ><img src="assets/brand/logo-light.svg" alt="" /><span data-tr="Açık zemin"
+              >Light surface</span
+            ></a
+          >
+          <a href="assets/brand/logo-dark.svg" target="_blank" rel="noopener"
+            ><img src="assets/brand/logo-dark.svg" alt="" /><span data-tr="Koyu zemin"
+              >Dark surface</span
+            ></a
+          >
+          <a href="assets/brand/favicon.svg" target="_blank" rel="noopener"
+            ><img src="assets/brand/favicon.svg" alt="" /><span data-tr="Uygulama simgesi"
+              >App icon</span
+            ></a
+          >
+          <a href="assets/favicon.svg" target="_blank" rel="noopener"
+            ><img src="assets/favicon.svg" alt="" /><span data-tr="Site simgesi">Website icon</span></a
+          >
+        </div>
+      </section>
+      <div class="wrap forward">
+        <a href="demo.html"
+          ><span data-tr="Etkileşimli demoyu dene">Try the interactive demo</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

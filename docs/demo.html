@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-tr="Doppel — Etkileşimli demo">Doppel — Interactive demo</title>
+    <meta
+      name="description"
+      content="Run a text-only workflow in your browser and watch how each field maps to a numbered control. Try cached replay with a new name."
+    />
+    <link rel="canonical" href="https://orvii.github.io/doppel/demo.html" />
+    <meta name="theme-color" content="#0b0a14" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Doppel — Interactive demo" />
+    <meta
+      property="og:description"
+      content="Run a text-only workflow in your browser and watch how each field maps to a numbered control. Try cached replay with a new name."
+    />
+    <meta property="og:url" content="https://orvii.github.io/doppel/demo.html" />
+    <meta property="og:image" content="https://orvii.github.io/doppel/assets/share.png?v=4" />
+    <meta property="og:image:alt" content="Doppel — Interactive demo" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/inter-latin-wght-normal.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/site.css?v=4" />
+    <script src="assets/shell.js?v=4" defer></script>
+    <script src="assets/pixels.js?v=4" defer></script>
+    <script src="assets/site.js?v=4" defer></script>
+    <script src="assets/demo.js?v=4" defer></script>
+  </head>
+  <body data-page="demo">
+    <div id="shell"><a href="./">Doppel</a></div>
+    <main id="main">
+      <div class="wrap heading">
+        <div>
+          <p class="kicker" data-tr="Tarayıcı simülasyonu">Browser simulation</p>
+          <h1 data-tr="Ajanını iş başında gör.">Watch your agent work.</h1>
+        </div>
+        <div class="figure" aria-hidden="true" data-art="act"></div>
+      </div>
+      <section class="wrap" id="demo" aria-labelledby="demo-title">
+        <div class="deck">
+          <div class="demo-bar">
+            <h2 id="demo-title">
+              <svg aria-hidden="true"><use href="#pad" /></svg
+              ><span data-tr="Etkileşimli demo">Interactive demo</span>
+            </h2>
+            <div class="tools">
+              <span class="local" data-tr="Tarayıcı simülasyonu">Browser simulation</span>
+              <button id="reset" title="Reset" data-title-tr="Sıfırla" aria-label="Reset">
+                <svg aria-hidden="true"><use href="#reset-icon" /></svg>
+              </button>
+              <button
+                id="expand-demo"
+                title="Expand demo"
+                data-title-tr="Demoyu genişlet"
+                aria-label="Expand demo"
+                aria-pressed="false"
+              >
+                <svg aria-hidden="true"><use href="#expand" /></svg>
+              </button>
+            </div>
+          </div>
+          <form id="workflow">
+            <svg class="prompt" aria-hidden="true"><use href="#term" /></svg>
+            <label for="name" data-tr="Ad">Name</label>
+            <input
+              id="name"
+              maxlength="20"
+              value="Orvii"
+              pattern=".*\S.*"
+              required
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <label for="color" data-tr="Renk">Color</label>
+            <div class="select">
+              <select id="color" name="color">
+                <option value="Green" data-tr="Yeşil">Green</option>
+                <option value="Blue" data-tr="Mavi">Blue</option></select
+              ><svg aria-hidden="true"><use href="#down" /></svg>
+            </div>
+            <button type="submit" id="run" class="btn primary">
+              <svg aria-hidden="true"><use href="#play-icon" /></svg><span data-tr="Çalıştır">Run</span>
+            </button>
+          </form>
+          <div class="stage">
+            <div class="view">
+              <h3>
+                <svg aria-hidden="true"><use href="#window" /></svg
+                ><span data-tr="Senin gördüğün">What you see</span>
+              </h3>
+              <div class="mock">
+                <div class="titlebar"><i></i><span data-tr="Tercihler">Preferences</span></div>
+                <div class="fields">
+                  <div class="pair" data-target="0">
+                    <span data-tr="Ad">Name</span><span id="typed"></span>
+                  </div>
+                  <div class="pair">
+                    <span data-tr="Renk">Color</span
+                    ><span class="options"
+                      ><span data-target="1" data-tr="Mavi">Blue</span
+                      ><span data-target="2" data-tr="Yeşil">Green</span></span
+                    >
+                  </div>
+                  <div class="save-row">
+                    <span data-target="4" id="status"></span
+                    ><span data-target="3" data-tr="Kaydet">Save</span>
+                  </div>
+                </div>
+                <div id="pointer" aria-hidden="true">
+                  <svg><use href="#cursor" /></svg><b>Doppel</b>
+                </div>
+              </div>
+            </div>
+            <div class="bridge" aria-hidden="true">
+              <span></span><svg><use href="#mark" /></svg><span></span>
+            </div>
+            <div class="view">
+              <h3>
+                <svg aria-hidden="true"><use href="#term" /></svg
+                ><span data-tr="Ajanın okuduğu">What the agent reads</span>
+              </h3>
+              <div class="tree">
+                <div class="tree-head">
+                  <span data-tr="Pencere">Window</span><b data-tr="Tercihler">Preferences</b>
+                </div>
+                <div data-target="0"><b>[0]</b> entry <span id="arg"></span></div>
+                <div data-target="1"><b>[1]</b> item <span data-tr="Mavi">Blue</span></div>
+                <div data-target="2"><b>[2]</b> item <span data-tr="Yeşil">Green</span></div>
+                <div data-target="3"><b>[3]</b> button <span data-tr="Kaydet">Save</span></div>
+                <div data-target="4"><b>[4]</b> status <span id="evidence"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="readout">
+            <span id="phase"></span>
+            <p id="result" role="status"></p>
+            <button type="button" id="again" hidden>
+              <svg aria-hidden="true"><use href="#repeat" /></svg><span></span>
+            </button>
+          </div>
+        </div>
+        <div class="note">
+          <svg aria-hidden="true"><use href="#info" /></svg
+          ><span data-tr="Demo yalnızca bu sekmede çalışır. Masaüstüne erişmez ve model çağrısı yapmaz."
+            >The demo runs in this tab. It never accesses your desktop or calls a model.</span
+          >
+        </div>
+      </section>
+      <div class="wrap forward">
+        <a href="how.html"
+          ><span data-tr="Nasıl çalışır?">How it works</span
+          ><svg aria-hidden="true"><use href="#arrow" /></svg
+        ></a>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>

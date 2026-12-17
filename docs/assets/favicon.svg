@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title" fill="none">
-<title id="title">Doppel</title>
-<rect width="32" height="32" rx="7" fill="#111318"/><g transform="translate(-.4 -.3)"><path d="M7.2 5.2v17.6l4.9-4.4 7.4-.3z" stroke="#C3C8D1" stroke-width="2.1" stroke-linejoin="round" fill="none"/><path d="M12.4 9.2v17.6l4.9-4.4 7.4-.3z" fill="#A3E635" stroke="#A3E635" stroke-width="1.2" stroke-linejoin="round"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <rect width="36" height="36" rx="7" fill="#111021"/>
+  <g transform="translate(3 1)">
+    <path fill="#eeeaff" d="M1 1h3v3h3v3h3v3h3v3h3v3h3v3h-9v-2h5v-1h-2v-2h-3v-3H7V8H4v12h2v-2h2v4H5v3H1z"/>
+    <path fill="#bcff53" d="M10 8h3v3h3v3h3v3h3v3h3v3h3v3h-9v2h-3v2h-3v2h-3z"/>
+  </g>
 </svg>

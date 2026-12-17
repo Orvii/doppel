@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <style>g[id^="goz-"]:not([id^="goz-merak"]){display:none}</style>
+  <g id="vizor"><path fill="#1C1C1C" d="M48 35 C67 35 76 38 76 52 C76 66 66 69 48 69 C30 69 20 66 20 52 C20 38 29 35 48 35Z"/></g>
+  <g id="goz-normal-sol"><rect x="-5.5" y="-5.25" width="11.0" height="10.5" rx="5.25" fill="#FFF3EB" transform="translate(36.8 52.0) rotate(-3.0)"/></g>
+  <g id="goz-normal-sag"><rect x="-5.5" y="-5.25" width="11.0" height="10.5" rx="5.25" fill="#FFF3EB" transform="translate(59.2 52.0) rotate(4.0)"/></g>
+  <g id="goz-genis-sol"><rect x="-6.0" y="-8.0" width="12" height="16" rx="6.0" fill="#FFF3EB" transform="translate(36.8 52.0) rotate(-2)"/></g>
+  <g id="goz-genis-sag"><rect x="-6.0" y="-8.0" width="12" height="16" rx="6.0" fill="#FFF3EB" transform="translate(59.2 52.0) rotate(2)"/></g>
+  <g id="goz-kisik-sol"><rect x="-6.5" y="-2.5" width="13" height="5" rx="2.5" fill="#FFF3EB" transform="translate(36.8 53.0) rotate(7)"/></g>
+  <g id="goz-kisik-sag"><rect x="-6.5" y="-2.5" width="13" height="5" rx="2.5" fill="#FFF3EB" transform="translate(59.2 53.0) rotate(-7)"/></g>
+  <g id="goz-kapali-sol"><rect x="-5.5" y="-1.6" width="11" height="3.2" rx="1.6" fill="#FFF3EB" transform="translate(36.8 54.0) rotate(0)"/></g>
+  <g id="goz-kapali-sag"><rect x="-5.5" y="-1.6" width="11" height="3.2" rx="1.6" fill="#FFF3EB" transform="translate(59.2 54.0) rotate(0)"/></g>
+  <g id="goz-kizgin-sol"><rect x="-7.0" y="-3.0" width="14" height="6" rx="3.0" fill="#FFF3EB" transform="translate(36.8 52.0) rotate(28)"/></g>
+  <g id="goz-kizgin-sag"><rect x="-7.0" y="-3.0" width="14" height="6" rx="3.0" fill="#FFF3EB" transform="translate(59.2 52.0) rotate(-28)"/></g>
+  <g id="goz-sarhos-sol"><rect x="-5.5" y="-2.0" width="11" height="4" rx="2.0" fill="#FFF3EB" transform="translate(36.8 53.0) rotate(12)"/></g>
+  <g id="goz-sarhos-sag"><rect x="-5.5" y="-7.0" width="11" height="14" rx="5.5" fill="#FFF3EB" transform="translate(59.2 51.0) rotate(-8)"/></g>
+  <g id="goz-merak-sol"><rect x="-5.5" y="-4.0" width="11" height="8" rx="4.0" fill="#FFF3EB" transform="translate(36.8 53.0) rotate(-7)"/></g>
+  <g id="goz-merak-sag"><rect x="-5.5" y="-6.5" width="11" height="13" rx="5.5" fill="#FFF3EB" transform="translate(59.2 50.0) rotate(6)"/></g>
+  <g id="goz-gulen-sol"><path d="M-6 1 Q0 -9 6 1" stroke="#FFF3EB" fill="none" stroke-width="5" stroke-linecap="round" transform="translate(36.8 54.0) rotate(-5)"/></g>
+  <g id="goz-gulen-sag"><path d="M-6 1 Q0 -9 6 1" stroke="#FFF3EB" fill="none" stroke-width="5" stroke-linecap="round" transform="translate(59.2 54.0) rotate(5)"/></g>
+</svg>
