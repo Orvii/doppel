@@ -2,7 +2,7 @@
 # Sır sızmasını commit anında durdurur.
 #
 # .gitignore bir dosyayı korur, deseni korumaz: anahtarı yanlışlıkla bir
-# .py dosyasına, bir README örneğine ya da bir teste yapıştırırsan
+# .rs dosyasına, bir README örneğine ya da bir teste yapıştırırsan
 # .gitignore'un haberi olmaz. Bu kanca içeriğe bakıyor.
 #
 # Kalıplar scripts/secret-patterns.sh'te — CI de aynı dosyayı okuyor.
