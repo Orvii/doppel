@@ -7,6 +7,8 @@ mod onbellek;
 mod oturum;
 mod surucu;
 mod tur;
+#[cfg(target_os = "windows")]
+mod uia;
 
 use anyhow::{Context, Result, bail, ensure};
 use oturum::{Kip, Oturum};
@@ -17,6 +19,11 @@ use tokio::sync::Mutex;
 use tur::{Action, Gorev, Window};
 
 fn dizin() -> Result<PathBuf> {
+    if let Ok(ozel) = std::env::var("DOPPEL_CACHE_DIR")
+        && !ozel.trim().is_empty()
+    {
+        return Ok(PathBuf::from(ozel));
+    }
     Ok(dirs::cache_dir()
         .context("Cache directory unavailable")?
         .join("orvii-doppel")
@@ -94,7 +101,11 @@ enum Istek {
 fn ayar(hedef: &Option<Window>) -> Result<Value> {
     let mut args = vec!["--mcp".to_string()];
     if let Some(w) = hedef {
-        args.extend(["--atspi".into(), w.pid.to_string(), w.window.clone()]);
+        #[cfg(target_os = "windows")]
+        let bayrak = "--uia";
+        #[cfg(not(target_os = "windows"))]
+        let bayrak = "--atspi";
+        args.extend([bayrak.into(), w.pid.to_string(), w.window.clone()]);
     }
     Ok(json!({"mcpServers":{"doppel":{"command":std::env::current_exe()?,"args":args}}}))
 }
@@ -123,7 +134,7 @@ async fn isle(o: &mut Oturum, istek: Istek) -> Result<Value> {
         Istek::Run { task } => {
             ensure!(
                 o.surucu.pencere.is_some(),
-                "Choose a Linux window to use a provider"
+                "Choose a window to use a provider"
             );
             o.calistir(task, Kip::Planla).await
         }
@@ -153,8 +164,8 @@ async fn komut_satiri(args: &[String]) -> Result<()> {
         "--mcp" | "--mcp-config" => {
             if args.len() != 1 {
                 ensure!(
-                    args.len() == 4 && args[1] == "--atspi",
-                    "Expected --atspi PID WINDOW_ID"
+                    args.len() == 4 && matches!(args[1].as_str(), "--atspi" | "--uia" | "--window"),
+                    "Expected --atspi|--uia|--window PID WINDOW_ID"
                 );
                 let pid = args[2].parse::<u32>()?;
                 ensure!(pid > 0 && !args[3].is_empty(), "Invalid window");
@@ -187,7 +198,7 @@ async fn komut_satiri(args: &[String]) -> Result<()> {
         "--cache-list" => println!("{}", json!(onbellek::liste(&o.klasor)?)),
         "--cache-forget" if args.len() == 2 => onbellek::sil(&o.klasor, &args[1])?,
         _ => bail!(
-            "Usage: doppel [--demo | --windows | --mcp [--atspi PID WINDOW_ID] | --mcp-config | --cache-list | --cache-forget ID]"
+            "Usage: doppel [--demo | --windows | --mcp [--atspi|--uia|--window PID WINDOW_ID] | --mcp-config | --cache-list | --cache-forget ID]"
         ),
     }
     Ok(())
@@ -195,7 +206,7 @@ async fn komut_satiri(args: &[String]) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "windows"))]
     if args.first().is_some_and(|a| a == "--confirm") {
         return surucu::onay_penceresi();
     }

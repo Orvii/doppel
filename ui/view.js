@@ -63,7 +63,7 @@ async function sec(pencere) {
   el("sequence").hidden = !!hedef
   el("preview").hidden = el("replay").hidden = !hedef
   el("name").textContent = hedef ? "Window workflow" : "Save a preference"
-  el("mode").textContent = hedef ? "AT-SPI · Approval required" : "Offline demo · No API key"
+  el("mode").textContent = hedef ? "Accessibility · Approval required" : "Offline demo · No API key"
   el("run").textContent = hedef ? "Run workflow" : "Run demo →"
   el("field-name").textContent = hedef ? "Value for {value} (optional)" : "Name"
   el("value").value = hedef ? "" : "Orvii"

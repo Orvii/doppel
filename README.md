@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Tauri 2 · Rust · MCP</b><br>
-  Control one Linux window through text. Replay a verified workflow with a different value.
+  Control one Linux or Windows window through text. Replay a verified workflow with a different value.
 </p>
 <p align="center">
   <a href="README.tr.md">Türkçe</a> ·
@@ -21,7 +21,7 @@
 
 Doppel’s **Rust backend** lives in [src-tauri](src-tauri/). The Tauri webview displays [local HTML, CSS and JavaScript](ui/). The same executable provides the desktop app, the MCP server and the offline demo.
 
-Use Rust stable with Cargo and the Linux development packages for GTK 3 and WebKitGTK 4.1. The desktop UI needs a graphical session. Real window control requires AT-SPI and a session bus. Tested on Fedora 45.
+Use Rust stable with Cargo. On Linux, install the development packages for GTK 3 and WebKitGTK 4.1 (real window control requires AT-SPI and a session bus). On Windows, install Rust (`msvc`), Visual Studio C++ Build Tools, and WebView2 Runtime (real window control uses Windows UI Automation and a native Win32 approval dialog).
 
 ```sh
 git clone https://github.com/Orvii/doppel.git
@@ -30,6 +30,8 @@ cargo build --locked
 ./target/debug/doppel --demo
 ./target/debug/doppel
 ```
+
+On Windows PowerShell, you can also run from the repository root with `./Doppel.ps1 --demo` or `./Doppel.ps1`.
 
 The CLI demo uses a temporary cache and a Rust form. It records typing **Orvii**, selecting **Green** and clicking **Save**. The next run uses **Berkay**. Both runs use scripted actions. The desktop's **Run demo** saves the record locally so you can try other names.
 
@@ -45,7 +47,8 @@ The CLI demo uses a temporary cache and a Rust form. It records typing **Orvii**
 ```sh
 ./target/debug/doppel --mcp-config
 ./target/debug/doppel --windows
-./target/debug/doppel --mcp-config --atspi "$PID" "$WINDOW_ID"
+./target/debug/doppel --mcp-config --atspi "$PID" "$WINDOW_ID"   # Linux
+./target/debug/doppel --mcp-config --uia "$PID" "$WINDOW_ID"     # Windows
 ```
 
 The first command prints a demo configuration. For a real target, select one process and window from the second command, then use those IDs in the third. The **MCP** tab also generates configuration for the selected window. The client starts the same binary with `--mcp`, communicating over stdio.
@@ -87,15 +90,15 @@ Records in the system cache under `orvii-doppel/rust-v1` contain step types, tar
 
 ## Optional model
 
-For **Run workflow** on a Linux window, set `DOPPEL_BASE_URL`, `DOPPEL_MODEL` and `DOPPEL_API_KEY` in the launching environment. On a cache miss the Rust client can request one batch from an OpenAI-compatible Chat Completions endpoint. Use HTTPS or local loopback HTTP. **Replay** never contacts the provider.
+For **Run workflow** on a real window, set `DOPPEL_BASE_URL`, `DOPPEL_MODEL` and `DOPPEL_API_KEY` in the launching environment. On a cache miss the Rust client can request one batch from an OpenAI-compatible Chat Completions endpoint (including the optional local Go AI router in [ai-gateway](ai-gateway/) on `http://127.0.0.1:8787/v1`). Use HTTPS or local loopback HTTP. **Replay** never contacts the provider.
 
 Choose a non-sensitive test window. Review the local approval before sharing window text and before each action. Verify that the result matches the expected status. A visible label alone cannot prove an external operation succeeded.
 
 ## Development
 
-The current driver works with one accessible Linux window. Each recorded batch supports one value and up to four distinct targets. Windows input, independent desktops, OCR and remote control are outside this version.
+The current drivers work with one accessible Linux (AT-SPI) or Windows (UI Automation) window. Each recorded batch supports one value and up to four distinct targets. Independent desktops, OCR and remote control remain outside this version.
 
-Run the following checks in `src-tauri/`. You can also run the offline demo from the repository root with `./Doppel.sh --demo`.
+Run the following checks in `src-tauri/`. You can also run the offline demo from the repository root with `./Doppel.sh --demo` (Linux) or `./Doppel.ps1 --demo` (Windows), or verify inside Docker via `docker compose --profile build up --build rust-linux-check`.
 
 ```sh
 cargo fmt --check

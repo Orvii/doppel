@@ -1,0 +1,29 @@
+# CI (ubuntu-24.04) ile birebir uyumlu Linux Tauri/Rust derleme ve doğrulama ortamı.
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    CARGO_TERM_COLOR=always \
+    RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    curl \
+    build-essential \
+    pkg-config \
+    libgtk-3-dev \
+    libwebkit2gtk-4.1-dev \
+    librsvg2-dev \
+    libxdo-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --component clippy,rustfmt
+
+WORKDIR /workspace
+COPY src-tauri ./src-tauri
+COPY ui ./ui
+COPY Doppel.sh ./Doppel.sh
+
+WORKDIR /workspace/src-tauri
+CMD ["sh", "-c", "cargo fmt --check && cargo test && cargo clippy --all-targets -- -D warnings && cargo run -- --demo"]
