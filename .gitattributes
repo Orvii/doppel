@@ -2,4 +2,6 @@
 *.sh text eol=lf
 scripts/pre-commit text eol=lf
 *.rs text eol=lf
+*.go text eol=lf
+*.ps1 text eol=crlf
 *.svg text eol=lf

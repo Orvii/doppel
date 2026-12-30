@@ -1,0 +1,21 @@
+services:
+  go-gateway:
+    image: doppel-ai-gateway:local
+    build:
+      context: ./ai-gateway
+      dockerfile: Dockerfile
+      target: runtime
+    ports:
+      - "127.0.0.1:8787:8787"
+    command: ["--addr", "0.0.0.0:8787", "--allow-non-loopback"]
+    environment:
+      AI_UPSTREAM_URL: ${AI_UPSTREAM_URL:-}
+      AI_UPSTREAM_API_KEY: ${AI_UPSTREAM_API_KEY:-}
+      AI_UPSTREAM_MODEL: ${AI_UPSTREAM_MODEL:-}
+      AI_GATEWAY_TOKEN: ${AI_GATEWAY_TOKEN:-}
+
+  rust-linux-check:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.linux
+    profiles: ["build"]

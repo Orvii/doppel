@@ -12,6 +12,7 @@ fn dene(hedef: &[&str]) {
         .args(hedef)
         .env("XDG_CACHE_HOME", dizin.path())
         .env("HOME", dizin.path())
+        .env("DOPPEL_CACHE_DIR", dizin.path())
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
@@ -76,5 +77,6 @@ fn mcp_demo() {
 }
 #[test]
 fn mcp_pencere_icin_demo_araci_yok() {
-    dene(&["--atspi", "1001", ":1.1/test"])
+    dene(&["--atspi", "1001", ":1.1/test"]);
+    dene(&["--uia", "1001", "hwnd:0x1234"]);
 }

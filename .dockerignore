@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+*.key
+*.pem
+.local/
+src-tauri/target/
+src-tauri/gen/
+dist/

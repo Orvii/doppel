@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Tauri 2 · Rust · MCP</b><br>
-  Linux penceresini metinle yönet. Doğrulanmış bir görevi yeni bir değerle tekrarla.
+  Linux veya Windows penceresini metinle yönet. Doğrulanmış bir görevi yeni bir değerle tekrarla.
 </p>
 <p align="center">
   <a href="README.md">English</a> ·
@@ -21,7 +21,7 @@
 
 Arka uç [src-tauri](src-tauri/) altında tamamen Rust ile çalışır. [Arayüz](ui/) için yerel HTML, CSS ve JavaScript kullanılır. Masaüstü uygulaması, MCP sunucusu ve demo tek bir çalıştırılabilir dosyadan açılır.
 
-Rust, Cargo, GTK 3 ve WebKitGTK 4.1 geliştirme paketlerini kur. Arayüz için grafik oturumu, gerçek pencere kontrolü için AT-SPI ve oturum veri yolu gerekir. Fedora 45 üzerinde denendi.
+Rust ve Cargo kur. Linux’ta GTK 3 ve WebKitGTK 4.1 geliştirme paketleri (gerçek pencere kontrolü için AT-SPI ve oturum veri yolu) gerekir. Windows’ta Rust (`msvc`), Visual Studio C++ Build Tools ve WebView2 Runtime yeterlidir (gerçek pencere kontrolü Windows UI Automation ve yerel Win32 onay penceresiyle çalışır).
 
 ```sh
 git clone https://github.com/Orvii/doppel.git
@@ -30,6 +30,8 @@ cargo build --locked
 ./target/debug/doppel --demo
 ./target/debug/doppel
 ```
+
+Windows PowerShell üzerinden depo kökünden `./Doppel.ps1 --demo` veya `./Doppel.ps1` komutlarını da kullanabilirsin.
 
 Komut satırı demosu geçici önbellek ve Rust içinde çalışan bir form kullanır. Önce **Orvii** yazar, **Green** seçer ve **Save** düğmesine basar. Ardından aynı adımları **Berkay** ile tekrarlar. İki çalıştırmada da adımlar önceden belirlenmiştir. Masaüstünde **Run demo** ile oluşturduğun kayıt uygulama kapansa da saklanır.
 
@@ -45,7 +47,8 @@ Komut satırı demosu geçici önbellek ve Rust içinde çalışan bir form kull
 ```sh
 ./target/debug/doppel --mcp-config
 ./target/debug/doppel --windows
-./target/debug/doppel --mcp-config --atspi "$PID" "$WINDOW_ID"
+./target/debug/doppel --mcp-config --atspi "$PID" "$WINDOW_ID"   # Linux
+./target/debug/doppel --mcp-config --uia "$PID" "$WINDOW_ID"     # Windows
 ```
 
 İlk komut demo ayarını üretir. Gerçek pencere için ikinci komutun çıktısından bir PID ve pencere kimliği seçip üçüncü komutta kullan. Masaüstünde **MCP** sekmesi seçili pencerenin ayarını üretir. İstemci aynı Rust programını `--mcp` ile başlatıp stdio üzerinden konuşur.
@@ -68,15 +71,15 @@ Sistem önbelleğindeki `orvii-doppel/rust-v1` klasörü işlem türlerini, hede
 
 ## İsteğe bağlı model
 
-Gerçek pencerede **Run workflow** kullanmadan önce uygulamayı başlattığın ortamda `DOPPEL_BASE_URL`, `DOPPEL_MODEL` ve `DOPPEL_API_KEY` tanımla. Rust istemcisi önbellekte eşleşme bulamazsa OpenAI uyumlu bir Chat Completions adresinden tek bir işlem grubu isteyebilir. HTTPS veya yerel bağlantı için HTTP kullan. **Replay** sağlayıcıya istek göndermez.
+Gerçek pencerede **Run workflow** kullanmadan önce uygulamayı başlattığın ortamda `DOPPEL_BASE_URL`, `DOPPEL_MODEL` ve `DOPPEL_API_KEY` tanımla. Rust istemcisi önbellekte eşleşme bulamazsa OpenAI uyumlu bir Chat Completions adresinden (veya `http://127.0.0.1:8787/v1` üzerinde çalışan isteğe bağlı [ai-gateway](ai-gateway/) Go yönlendiricisinden) tek bir işlem grubu isteyebilir. HTTPS veya yerel bağlantı için HTTP kullan. **Replay** sağlayıcıya istek göndermez.
 
 Hassas veri içermeyen bir test penceresi seç. Metin paylaşımı ve her eylem için yerel onay penceresini kontrol et. Beklenen etiketin görünmesi, harici bir işlemin başarıyla tamamlandığını tek başına kanıtlamaz.
 
 ## Geliştirme
 
-Sürücü erişilebilirlik desteği olan tek bir Linux penceresini yönetir. Bir kayıtta tek bir değişken ve en fazla dört farklı hedef kullanabilirsin. Windows girdi desteği, bağımsız masaüstleri, OCR ve uzak kontrol bu sürümde bulunmuyor.
+Sürücüler erişilebilirlik desteği olan tek bir Linux (AT-SPI) veya Windows (UI Automation) penceresini yönetir. Bir kayıtta tek bir değişken ve en fazla dört farklı hedef kullanabilirsin. Bağımsız masaüstleri, OCR ve uzak kontrol bu sürümde bulunmuyor.
 
-Aşağıdaki denetimleri `src-tauri/` içinde çalıştır. Çevrimdışı demoyu depo kökünden `./Doppel.sh --demo` ile de başlatabilirsin.
+Aşağıdaki denetimleri `src-tauri/` içinde çalıştır. Çevrimdışı demoyu depo kökünden `./Doppel.sh --demo` (Linux) veya `./Doppel.ps1 --demo` (Windows) ile başlatabilir, Docker içinde `docker compose --profile build up --build rust-linux-check` ile doğrulayabilirsin.
 
 ```sh
 cargo fmt --check

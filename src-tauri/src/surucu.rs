@@ -9,7 +9,9 @@ pub const SURE: Duration = Duration::from_secs(8);
 pub async fn pencereler() -> Result<Vec<Window>> {
     #[cfg(target_os = "linux")]
     return timeout(SURE, crate::atspi::liste()).await?;
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(target_os = "windows")]
+    return timeout(SURE, crate::uia::liste()).await?;
+    #[cfg(not(any(target_os = "linux", target_os = "windows")))]
     Ok(vec![])
 }
 
@@ -55,8 +57,14 @@ impl Surucu {
             ensure!(metin(&sonuc).chars().count() <= 24000, "Window too large");
             Ok(sonuc)
         }
-        #[cfg(not(target_os = "linux"))]
-        bail!("AT-SPI requires Linux")
+        #[cfg(target_os = "windows")]
+        {
+            let sonuc = timeout(SURE, crate::uia::pencere(hedef, None)).await??;
+            ensure!(metin(&sonuc).chars().count() <= 24000, "Window too large");
+            Ok(sonuc)
+        }
+        #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+        bail!("Window accessibility driver requires Linux or Windows")
     }
 
     pub async fn uygula(&mut self, eylem: &Action, once: &[Row]) -> Result<Vec<Row>> {
@@ -78,8 +86,24 @@ impl Surucu {
                     tokio::time::sleep(Duration::from_millis(45)).await;
                 }
             }
-            #[cfg(not(target_os = "linux"))]
-            bail!("AT-SPI requires Linux")
+            #[cfg(target_os = "windows")]
+            {
+                timeout(
+                    SURE,
+                    crate::uia::pencere(hedef, Some((eylem.clone(), once))),
+                )
+                .await??;
+                let son = tokio::time::Instant::now() + Duration::from_millis(650);
+                loop {
+                    let yeni = self.oku().await?;
+                    if yeni != once || tokio::time::Instant::now() >= son {
+                        return Ok(yeni);
+                    }
+                    tokio::time::sleep(Duration::from_millis(45)).await;
+                }
+            }
+            #[cfg(not(any(target_os = "linux", target_os = "windows")))]
+            bail!("Window accessibility driver requires Linux or Windows")
         }
         ensure!(self.form == once, "Demo changed");
         match eylem {
@@ -160,6 +184,40 @@ pub fn onay_penceresi() -> Result<()> {
     soru.set_default_response(ResponseType::Cancel);
     if soru.run() != ResponseType::Accept {
         bail!("Cancelled")
+    }
+    Ok(())
+}
+
+#[cfg(target_os = "windows")]
+pub fn onay_penceresi() -> Result<()> {
+    use std::io::Read;
+    use windows::{
+        Win32::{
+            Foundation::HWND,
+            UI::WindowsAndMessaging::{
+                IDYES, MB_DEFBUTTON2, MB_ICONQUESTION, MB_SYSTEMMODAL, MB_TOPMOST, MB_YESNO,
+                MessageBoxW,
+            },
+        },
+        core::PCWSTR,
+    };
+    let mut metin = String::new();
+    std::io::stdin().take(32000).read_to_string(&mut metin)?;
+    ensure!(!metin.is_empty() && metin.len() < 32000, "Invalid prompt");
+    let icerik: Vec<u16> = format!("Doppel · Allow this request?\n\n{metin}\0")
+        .encode_utf16()
+        .collect();
+    let baslik: Vec<u16> = "Doppel · Local approval\0".encode_utf16().collect();
+    let yanit = unsafe {
+        MessageBoxW(
+            HWND::default(),
+            PCWSTR(icerik.as_ptr()),
+            PCWSTR(baslik.as_ptr()),
+            MB_YESNO | MB_DEFBUTTON2 | MB_ICONQUESTION | MB_TOPMOST | MB_SYSTEMMODAL,
+        )
+    };
+    if yanit != IDYES {
+        bail!("Cancelled");
     }
     Ok(())
 }
